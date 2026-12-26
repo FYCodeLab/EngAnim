@@ -87,16 +87,16 @@ Traced BD-style components, as opposed to the flat 2D style of the other categor
 | RG-09 | ![pushbutton](docs/rg/09-pushbutton.png) | `rg_pushbutton` | Bouton poussoir |
 | RG-10 | ![esp32c3](docs/esp32c3.png) | `esp32c3` | ESP32-C3 SuperMini |
 
-## Category: RGfine (6)
+## Category: RGfine (18)
 
-Six components separated from one picture and traced fine with vtracer
+Eighteen components separated from two pictures and traced fine with vtracer
 (3x upscale, colour_precision 7), so ink outlines, shading and shadow
 hatching survive. Native pack in `lib/rgfine.cjs`:
 `require('./lib/engine.cjs'); require('./lib/rgfine.cjs');` then
 `s.add('rgfine_matrix16', {...})`. Whole-object transforms only.
 Example scene: `scenes/rgfine.cjs`. Sources in `assets/rgfine/`,
 regenerated with `node tools/pack-rgfine.cjs`. The pack is heavy
-(1.6 MB, the 16x16 matrix alone is 877 KB of LED dots), so load it
+(2.7 MB, the 16x16 matrix alone is 877 KB of LED dots), so load it
 only in scenes that use it.
 
 ![RGfine sheet](docs/rgfine-sheet.png)
@@ -109,6 +109,18 @@ only in scenes that use it.
 | RGF-04 | ![transistor](docs/rgfine/04-transistor.png) | `rgfine_transistor` | Transistor |
 | RGF-05 | ![integrated_circuit](docs/rgfine/05-integrated_circuit.png) | `rgfine_integrated_circuit` | Circuit intégré |
 | RGF-06 | ![potentiometer](docs/rgfine/06-potentiometer.png) | `rgfine_potentiometer` | Potentiomètre |
+| RGF-07 | ![led](docs/rgfine/07-led.png) | `rgfine_led` | LED |
+| RGF-08 | ![ceramic_capacitor](docs/rgfine/08-ceramic_capacitor.png) | `rgfine_ceramic_capacitor` | Condensateur céramique |
+| RGF-09 | ![zener_diode](docs/rgfine/09-zener_diode.png) | `rgfine_zener_diode` | Diode Zener |
+| RGF-10 | ![mosfet](docs/rgfine/10-mosfet.png) | `rgfine_mosfet` | MOSFET |
+| RGF-11 | ![ne555](docs/rgfine/11-ne555.png) | `rgfine_ne555` | NE555 |
+| RGF-12 | ![voltage_regulator](docs/rgfine/12-voltage_regulator.png) | `rgfine_voltage_regulator` | Régulateur de tension |
+| RGF-13 | ![dip_switch](docs/rgfine/13-dip_switch.png) | `rgfine_dip_switch` | DIP switch |
+| RGF-14 | ![rotary_encoder](docs/rgfine/14-rotary_encoder.png) | `rgfine_rotary_encoder` | Encodeur rotatif |
+| RGF-15 | ![toggle_switch](docs/rgfine/15-toggle_switch.png) | `rgfine_toggle_switch` | Interrupteur à bascule |
+| RGF-16 | ![slide_switch](docs/rgfine/16-slide_switch.png) | `rgfine_slide_switch` | Interrupteur à glissière |
+| RGF-17 | ![joystick](docs/rgfine/17-joystick.png) | `rgfine_joystick` | Joystick |
+| RGF-18 | ![keypad](docs/rgfine/18-keypad.png) | `rgfine_keypad` | Clavier matriciel |
 
 ## Category: original good (7 kept)
 

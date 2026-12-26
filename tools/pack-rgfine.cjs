@@ -8,7 +8,10 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const ORDER = ['matrix16', 'resistor', 'capacitor_electrolytic',
-               'transistor', 'integrated_circuit', 'potentiometer'];
+               'transistor', 'integrated_circuit', 'potentiometer',
+               'led', 'ceramic_capacitor', 'zener_diode', 'mosfet',
+               'ne555', 'voltage_regulator', 'dip_switch', 'rotary_encoder',
+               'toggle_switch', 'slide_switch', 'joystick', 'keypad'];
 
 const entries = ORDER.map((name) => {
   const svg = fs.readFileSync(path.join(root, 'assets/rgfine', `${name}.svg`), 'utf8');
