@@ -28,7 +28,7 @@ select{font-size:16px;padding:10px;border-radius:10px;border:2px solid #171717}
 #summary{white-space:pre-wrap;background:#fff;border:2px solid #171717;border-radius:12px;padding:14px;font-size:14px;display:none;max-height:50vh;overflow:auto}
 </style></head><body><main>
 <h1>EngAnim — revue des composants</h1>
-<p class="sub">Un par un : OK ou Non, plus un commentaire si besoin. Tout est enregistré automatiquement sur cet appareil.</p>
+<p class="sub">Un par un : OK ou Non, plus un commentaire si besoin. Tout est enregistré automatiquement en ligne : reprenez quand vous voulez, sur n'importe quel appareil.</p>
 <div id="bar"><div id="fill"></div></div><div id="counts"></div>
 <div class="card">
  <span id="cat"></span><div id="title"></div><div id="code"></div>
@@ -57,8 +57,29 @@ let idx=0; try{idx=+localStorage.getItem(KEY+'-idx')||0}catch(e){}
 const $=id=>document.getElementById(id);
 function visible(){const f=$('filter').value;return ITEMS.map((it,i)=>i).filter(i=>{const d=data[ITEMS[i].key]||{};
  return f==='all'||(f==='todo'&&!d.verdict)||(f==='ok'&&d.verdict==='ok')||(f==='no'&&d.verdict==='no')||(f==='comment'&&d.comment)});}
+const API='https://enganim-review.netlify.app/.netlify/functions/review';
+const H={'Content-Type':'application/json','X-Review-Key':'enganim-review-7f3a'};
+let syncTimer=null;
 function save(){localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(KEY+'-idx',idx);
- $('saved').textContent='Enregistré ✓ '+new Date().toLocaleTimeString();}
+ $('saved').textContent='Enregistrement…';
+ clearTimeout(syncTimer);syncTimer=setTimeout(syncOnline,600);}
+async function syncOnline(){try{
+  const r=await fetch(API,{method:'POST',headers:H,body:JSON.stringify({data,idx})});
+  if(!r.ok)throw new Error(r.status);
+  const merged=await r.json();data=merged.data||data;
+  localStorage.setItem(KEY,JSON.stringify(data));
+  $('saved').textContent='Enregistré en ligne ✓ '+new Date().toLocaleTimeString();counts();
+ }catch(e){$('saved').textContent='Hors ligne : enregistré sur cet appareil, réessaiera au prochain tap';}}
+async function loadOnline(){try{
+  const r=await fetch(API,{headers:H});if(!r.ok)throw new Error(r.status);
+  const online=await r.json();
+  for(const [k,v] of Object.entries(online.data||{})){
+    const old=data[k];if(!old||(v.at||0)>=(old.at||0))data[k]=v;}
+  if(typeof online.idx==='number'&&online.idx>=0&&online.idx<ITEMS.length)idx=online.idx;
+  localStorage.setItem(KEY,JSON.stringify(data));
+  $('saved').textContent='Revue en ligne chargée ✓';show();
+  if(Object.keys(data).length)syncOnline();
+ }catch(e){$('saved').textContent='Mode local (en ligne injoignable)';}}
 function counts(){let ok=0,no=0,com=0;for(const it of ITEMS){const d=data[it.key]||{};
  if(d.verdict==='ok')ok++;if(d.verdict==='no')no++;if(d.comment)com++;}
  $('counts').textContent=`${ok+no} / ${ITEMS.length} décidés · ✓ ${ok} OK · ✗ ${no} Non · 💬 ${com} commentaires`;
@@ -69,10 +90,10 @@ function show(){const it=ITEMS[idx],d=data[it.key]||{};
  $('ok').className=d.verdict==='ok'?'sel':'';$('no').className=d.verdict==='no'?'sel':'';
  const v=visible(),pos=v.indexOf(idx);
  $('prev').disabled=pos<=0;$('next').disabled=pos<0||pos>=v.length-1;counts();}
-function setVerdict(v){const it=ITEMS[idx];data[it.key]={...(data[it.key]||{}),verdict:v};save();show();
+function setVerdict(v){const it=ITEMS[idx];data[it.key]={...(data[it.key]||{}),verdict:v,at:Date.now()};save();show();
  const vis=visible(),pos=vis.indexOf(idx);if(pos>=0&&pos<vis.length-1){idx=vis[pos+1];save();setTimeout(show,180);}}
 $('ok').onclick=()=>setVerdict('ok');$('no').onclick=()=>setVerdict('no');
-$('comment').oninput=e=>{const it=ITEMS[idx];data[it.key]={...(data[it.key]||{}),comment:e.target.value.trim()};save();counts();};
+$('comment').oninput=e=>{const it=ITEMS[idx];data[it.key]={...(data[it.key]||{}),comment:e.target.value.trim(),at:Date.now()};save();counts();};
 $('prev').onclick=()=>{const v=visible(),p=v.indexOf(idx);if(p>0){idx=v[p-1];save();show();}};
 $('next').onclick=()=>{const v=visible(),p=v.indexOf(idx);if(p>=0&&p<v.length-1){idx=v[p+1];save();show();}};
 $('filter').onchange=()=>{const v=visible();if(v.length&&!v.includes(idx))idx=v[0];show();};
@@ -91,5 +112,5 @@ $('download').onclick=()=>{const out={date:new Date().toISOString(),items:ITEMS.
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
  a.download='enganim-review.json';a.click();};
 $('showsummary').onclick=()=>{const s=$('summary');s.style.display=s.style.display==='block'?'none':'block';s.textContent=summary();};
-show();
+show();loadOnline();
 </script></body></html>
