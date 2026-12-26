@@ -103,7 +103,7 @@ const { defineScene } = require('../lib/editorial.cjs');
 ## Extension: the education library
 
 On top of the original engine sits an extension (`lib/education.cjs`, same API):
-76 traced illustrations kept after review (`art_<id>`, whole-object transforms only, sources in
+72 traced illustrations kept after review (`art_<id>`, whole-object transforms only, sources in
 `assets/png` and `assets/svg`) plus extra native functional components
 (fan, robotarm, drone, oscilloscope, lcd, multimeter, thermometer...). Use it by requiring the extension instead:
 
@@ -114,7 +114,7 @@ const { defineScene } = require('../lib/education.cjs');
 Examples: `scenes/education-demo.cjs`, `scenes/extension.cjs`, and the live
 [catalogue](https://fycodelab.github.io/EngAnim/catalogue.html).
 
-## Components (76 kept)
+## Components (72 kept)
 
 Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 
@@ -194,9 +194,7 @@ Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 | 72 | <img src="docs/images/072-optocoupler.png" width="90"> | `optocoupler` | Boards and electronics | traced vector |
 | 73 | <img src="docs/images/073-oscilloscope.png" width="90"> | `oscilloscope` | Power and tools | native functional |
 | 74 | <img src="docs/images/074-pico.png" width="90"> | `pico` | Boards and electronics | traced vector |
-| 75 | <img src="docs/images/075-pir.png" width="90"> | `pir` | Inputs and sensors | original native |
-| 76 | <img src="docs/images/076-plant.png" width="90"> | `plant` | Concept objects | traced vector |
-| 77 | <img src="docs/images/077-potentiometer.png" width="90"> | `potentiometer` | Boards and electronics | original native |
+| 72 | <img src="docs/images/076-plant.png" width="90"> | `plant` | Concept objects | traced vector |
 | 78 | <img src="docs/images/078-powerbank.png" width="90"> | `powerbank` | Power and tools | traced vector |
 | 79 | <img src="docs/images/079-pulley.png" width="90"> | `pulley` | Concept objects | traced vector |
 | 80 | <img src="docs/images/080-pump.png" width="90"> | `pump` | Sensors and actuators | traced vector |
@@ -204,7 +202,6 @@ Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 | 82 | <img src="docs/images/082-rccar.png" width="90"> | `rccar` | Robots and vehicles | original native |
 | 83 | <img src="docs/images/083-rcplane.png" width="90"> | `rcplane` | Robots and vehicles | original native |
 | 84 | <img src="docs/images/084-regulator.png" width="90"> | `regulator` | Boards and electronics | traced vector |
-| 85 | <img src="docs/images/085-relay.png" width="90"> | `relay` | Boards and electronics | original native |
 | 86 | <img src="docs/images/086-resistor.png" width="90"> | `resistor` | Boards and electronics | original native |
 | 87 | <img src="docs/images/087-rfid.png" width="90"> | `rfid` | Sensors and actuators | traced vector |
 | 88 | <img src="docs/images/088-rgbled.png" width="90"> | `rgbled` | Boards and electronics | native functional |
@@ -221,7 +218,6 @@ Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 | 99 | <img src="docs/images/099-soilmoisture.png" width="90"> | `soilmoisture` | Inputs and sensors | traced vector |
 | 101 | <img src="docs/images/101-solderingiron.png" width="90"> | `solderingiron` | Power and tools | traced vector |
 | 103 | <img src="docs/images/103-speaker.png" width="90"> | `speaker` | Sensors and actuators | native functional |
-| 105 | <img src="docs/images/105-stepper.png" width="90"> | `stepper` | Sensors and actuators | original native |
 | 106 | <img src="docs/images/106-tft.png" width="90"> | `tft` | Sensors and actuators | traced vector |
 | 107 | <img src="docs/images/107-thermometer.png" width="90"> | `thermometer` | Concept objects | native functional |
 | 109 | <img src="docs/images/109-toggle.png" width="90"> | `toggle` | Inputs and sensors | native functional |

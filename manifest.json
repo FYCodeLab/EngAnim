@@ -54,15 +54,6 @@
     "properties": "on"
   },
   {
-    "id": "potentiometer",
-    "art": "art_potentiometer",
-    "category": "Boards and electronics",
-    "kind": "original native",
-    "width": 198.02,
-    "height": 260.0,
-    "properties": "value"
-  },
-  {
     "id": "ceramiccapacitor",
     "art": "art_ceramiccapacitor",
     "category": "Boards and electronics",
@@ -106,15 +97,6 @@
     "width": 260.0,
     "height": 81.33,
     "properties": "whole-object transforms only"
-  },
-  {
-    "id": "relay",
-    "art": "art_relay",
-    "category": "Boards and electronics",
-    "kind": "original native",
-    "width": 260.0,
-    "height": 156.24,
-    "properties": "see original engine"
   },
   {
     "id": "regulator",
@@ -205,15 +187,6 @@
     "width": 180.0,
     "height": 260.0,
     "properties": "light"
-  },
-  {
-    "id": "pir",
-    "art": "art_pir",
-    "category": "Inputs and sensors",
-    "kind": "original native",
-    "width": 257.06,
-    "height": 260.0,
-    "properties": "detected"
   },
   {
     "id": "irsensor",
@@ -322,15 +295,6 @@
     "width": 260.0,
     "height": 148.89,
     "properties": "speed (turns/sec)"
-  },
-  {
-    "id": "stepper",
-    "art": "art_stepper",
-    "category": "Sensors and actuators",
-    "kind": "original native",
-    "width": 260.0,
-    "height": 168.62,
-    "properties": "angle"
   },
   {
     "id": "buzzer",
