@@ -34,7 +34,11 @@ const ORDER = ['compound_microscope', 'petri_dish', 'micropipette',
                'bacteria', 'cell', 'erythrocyte', 'graduated_cylinder',
                'volumetric_flask', 'erlenmeyer_flask', 'glass_beaker',
                'lab_bottle', 'nitrile_gloves', 'lab_coat',
-               'safety_goggles'];
+               'safety_goggles', 'arrow_transfer', 'arrow_add',
+               'arrow_aspirate', 'arrow_pipette_up_down',
+               'arrow_centrifuge', 'arrow_vortex', 'arrow_incubate',
+               'arrow_aliquot', 'arrow_decant', 'arrow_next_step',
+               'arrow_discard', 'arrow_loop'];
 
 const entries = ORDER.map((name) => {
   const svg = fs.readFileSync(path.join(root, 'assets/biorgfine', `${name}.svg`), 'utf8');

@@ -1,4 +1,4 @@
-// biorgfine example: the seventy-seven fine-traced lab items on an album page.
+// biorgfine example: the eighty-nine fine-traced lab items on an album page.
 const E = require('../lib/engine.cjs'); require('../lib/biorgfine.cjs');
 const items = [
   ['biorgfine_compound_microscope', 'MICROSCOPE'], ['biorgfine_petri_dish', 'BOITE DE PETRI'], ['biorgfine_micropipette', 'MICROPIPETTE'],
@@ -26,16 +26,20 @@ const items = [
   ['biorgfine_bacteria', 'BACTERIES'], ['biorgfine_cell', 'CELLULE'], ['biorgfine_erythrocyte', 'ERYTHROCYTE'],
   ['biorgfine_graduated_cylinder', 'EPROUVETTE'], ['biorgfine_volumetric_flask', 'FIOLE JAUGE'], ['biorgfine_erlenmeyer_flask', 'ERLENMEYER'],
   ['biorgfine_glass_beaker', 'BECHER'], ['biorgfine_lab_bottle', 'FLACON'], ['biorgfine_nitrile_gloves', 'GANTS'],
-  ['biorgfine_lab_coat', 'BLOUSE'], ['biorgfine_safety_goggles', 'LUNETTES'],
+  ['biorgfine_lab_coat', 'BLOUSE'], ['biorgfine_safety_goggles', 'LUNETTES'], ['biorgfine_arrow_transfer', 'TRANSFERT'],
+  ['biorgfine_arrow_add', 'AJOUT'], ['biorgfine_arrow_aspirate', 'ASPIRER'], ['biorgfine_arrow_pipette_up_down', 'PIPETER'],
+  ['biorgfine_arrow_centrifuge', 'CENTRIFUGER'], ['biorgfine_arrow_vortex', 'VORTEXER'], ['biorgfine_arrow_incubate', 'INCUBER'],
+  ['biorgfine_arrow_aliquot', 'ALIQUOTER'], ['biorgfine_arrow_decant', 'VERSER'], ['biorgfine_arrow_next_step', 'SUIVANT'],
+  ['biorgfine_arrow_discard', 'JETER'], ['biorgfine_arrow_loop', 'REPETER'],
 ];
 module.exports = E.defineScene({ width: 1080, height: 1920, duration: 6, style: 'ligne-claire' }, (s, t) => {
   s.background('#ffffff', { floor: false }); s.title('Style biorgfine', { y: 100, size: 80 });
   const cols = ['#e8f6f3', '#fdeef4', '#eef4fd', '#fff6e0'];
   items.forEach(([id, label], i) => {
-    const x = 84 + (i % 7) * 152, y = 265 + Math.floor(i / 7) * 138;
-    s.panel(x, y, 144, 128, { color: cols[i % 4] });
-    s.add(id, { x, y: y - 10, scale: 0.28, enter: 0.05 + i * 0.02, idle: 'bob', shadow: false });
-    s.label(label, { x, y: y + 51, size: 13 });
+    const x = 84 + (i % 7) * 152, y = 255 + Math.floor(i / 7) * 118;
+    s.panel(x, y, 144, 108, { color: cols[i % 4] });
+    s.add(id, { x, y: y - 10, scale: 0.24, enter: 0.05 + i * 0.02, idle: 'bob', shadow: false });
+    s.label(label, { x, y: y + 43, size: 12 });
   });
   s.caption('Le labo style biorgfine', { size: 52 });
 });

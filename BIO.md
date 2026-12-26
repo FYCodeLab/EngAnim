@@ -1,7 +1,7 @@
-# biorgfine catalogue (77)
+# biorgfine catalogue (89)
 
-The full biorgfine catalogue: seventy-seven lab items separated from
-ten pictures and traced fine with vtracer (3x upscale,
+The full biorgfine catalogue: eighty-nine lab items separated from
+eleven pictures and traced fine with vtracer (3x upscale,
 colour_precision 7), same treatment as RGfine. Back to the
 [README](README.md). Live gallery:
 https://fycodelab.github.io/EngAnim/biorgfine.html
@@ -13,7 +13,7 @@ transforms only. Example scene: `scenes/biorgfine.cjs`. Sources in
 `assets/biorgfine/`: each item as traced `.svg` plus its original
 cropped `.png` (native resolution, white background removed),
 regenerated with `node tools/pack-biorgfine.cjs`. The pack is
-15.0 MB, so load it only in scenes that use it.
+15.2 MB, so load it only in scenes that use it.
 
 ![biorgfine sheet](docs/biorgfine-sheet.png)
 
@@ -96,3 +96,15 @@ regenerated with `node tools/pack-biorgfine.cjs`. The pack is
 | BRGF-75 | ![nitrile_gloves](docs/biorgfine/75-nitrile_gloves.png) | `biorgfine_nitrile_gloves` | Gants en nitrile |
 | BRGF-76 | ![lab_coat](docs/biorgfine/76-lab_coat.png) | `biorgfine_lab_coat` | Blouse de laboratoire |
 | BRGF-77 | ![safety_goggles](docs/biorgfine/77-safety_goggles.png) | `biorgfine_safety_goggles` | Lunettes de sécurité |
+| BRGF-78 | ![arrow_transfer](docs/biorgfine/78-arrow_transfer.png) | `biorgfine_arrow_transfer` | Flèche transfert (tube à tube) |
+| BRGF-79 | ![arrow_add](docs/biorgfine/79-arrow_add.png) | `biorgfine_arrow_add` | Flèche ajouter / pipeter |
+| BRGF-80 | ![arrow_aspirate](docs/biorgfine/80-arrow_aspirate.png) | `biorgfine_arrow_aspirate` | Flèche aspirer / retirer |
+| BRGF-81 | ![arrow_pipette_up_down](docs/biorgfine/81-arrow_pipette_up_down.png) | `biorgfine_arrow_pipette_up_down` | Flèche pipeter haut-bas |
+| BRGF-82 | ![arrow_centrifuge](docs/biorgfine/82-arrow_centrifuge.png) | `biorgfine_arrow_centrifuge` | Flèche centrifuger |
+| BRGF-83 | ![arrow_vortex](docs/biorgfine/83-arrow_vortex.png) | `biorgfine_arrow_vortex` | Flèche vortexer / mélanger |
+| BRGF-84 | ![arrow_incubate](docs/biorgfine/84-arrow_incubate.png) | `biorgfine_arrow_incubate` | Flèche incuber (temps) |
+| BRGF-85 | ![arrow_aliquot](docs/biorgfine/85-arrow_aliquot.png) | `biorgfine_arrow_aliquot` | Flèche aliquoter / diviser |
+| BRGF-86 | ![arrow_decant](docs/biorgfine/86-arrow_decant.png) | `biorgfine_arrow_decant` | Flèche décanter / verser |
+| BRGF-87 | ![arrow_next_step](docs/biorgfine/87-arrow_next_step.png) | `biorgfine_arrow_next_step` | Flèche étape suivante |
+| BRGF-88 | ![arrow_discard](docs/biorgfine/88-arrow_discard.png) | `biorgfine_arrow_discard` | Flèche jeter / déchets |
+| BRGF-89 | ![arrow_loop](docs/biorgfine/89-arrow_loop.png) | `biorgfine_arrow_loop` | Flèche boucle / répéter |
