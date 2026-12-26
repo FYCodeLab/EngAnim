@@ -47,7 +47,7 @@ module.exports = defineScene(
     s.label('1 kΩ', { x: 580, y: 1225, show: 5.0, size: 44 });
 
     s.add('ed_led', { x: 910, y: 1070, scale: 0.62, enter: 4.1, shadow: false });
-    if (ledOn > 0) s.glow(910, 995, 150 * ledOn);
+    if (ledOn > 0.35) s.glow(910, 995, 85 * (ledOn - 0.35) / 0.65);
     s.label('LED', { x: 910, y: 1225, show: 4.5, size: 44 });
 
     // Wires appear in step 4, current flows once the button is pressed

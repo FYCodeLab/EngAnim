@@ -63,7 +63,7 @@ const scenes = [
    s.panel(300,1250,150,150,{color:'#263238',radius:18,show:6.1});
    s.disc(300,1250,52-10*Math.max(0,Math.sin(t*2.2))**8,{color:'#e53935',show:6.1});
    s.add('ed_led',{x:720,y:1230,scale:0.62,enter:6.4,shadow:false});
-   s.glow(720,1155,150*Math.max(0,Math.sin(t*2.2))**8);
+   if(t>7.1)s.glow(720,1155,85*Math.max(0,Math.sin(t*2.2))**8);
    s.add('matrix16',{x:540,y:1420,scale:0.95,enter:9.1,pattern:'heart',progress:s.at(9.3,1.6)});
    s.caption(step.caption,{size:58});
  }),
