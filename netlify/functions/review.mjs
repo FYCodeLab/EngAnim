@@ -25,6 +25,7 @@ export default async (req) => {
       const old = current.data[k];
       if (!old || (v.at || 0) >= (old.at || 0)) current.data[k] = v;
     }
+    for (const k of incoming.delete || []) delete current.data[k];
     if (typeof incoming.idx === 'number') current.idx = incoming.idx;
     current.updated = new Date().toISOString();
     await store.setJSON('state', current);
