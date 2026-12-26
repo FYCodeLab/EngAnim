@@ -75,9 +75,13 @@
   // ---------- component library ----------
   // Each component draws itself centred on (0,0). `size` is its nominal [w,h],
   // used for shadows and highlight rings. Props are plain data; t is seconds.
-  // Phylactere generator (see lib/bubble.cjs for the standalone version).
-  const PHYLACTERE = { fill:'#FFFFFF', stroke:'#181818', strokeWidth:1.7, cornerRadius:5, roughness:0.8, tailStyle:'lightning', tailPosition:0.75, tailLength:42, tailWidth:12, tailLean:-18, seed:42 };
-  function rng(seed) {
+  // Phylactere generator (see lib/bubble.cjs + docs/PHYLACTERE.md).
+  const PHYLACTERE = { fill:'#FFFFFF', stroke:'#181818', strokeWidth:1.7, strokeVariation:0.15, cornerRadius:5, roughness:0.8, tailStyle:'lightning', tailPosition:0.75, tailLength:42, tailWidth:12, tailLean:-18, seed:42 };
+  const TAIL = [
+    [0, 0], [-8, 14], [-4, 21], [-18, 44], [4, 22], [0, 15], [11, 0],
+  ];
+
+  function phyRng(seed) {
     let a = seed >>> 0;
     return function () {
       a |= 0; a = (a + 0x6D2B79F5) | 0;
@@ -86,25 +90,175 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-  const f = (n) => Math.round(n * 10) / 10;
+  const phyF = (n) => Math.round(n * 10) / 10;
 
-  // One edge from (x1,y1) to (x2,y2): 2-3 smooth quadratic segments whose
-  // control points deviate perpendicular by 0.3-1.2 px * roughness (seeded).
-  function edge(rand, x1, y1, x2, y2, roughness) {
-    const len = Math.hypot(x2 - x1, y2 - y1);
-    const segs = len > 220 ? 3 : 2;
-    const px = -(y2 - y1) / (len || 1), py = (x2 - x1) / (len || 1);
-    let d = '';
-    for (let i = 1; i <= segs; i++) {
-      const t0 = (i - 0.5) / segs, t1 = i / segs;
-      const dev = (0.3 + rand() * 0.9) * roughness * (rand() < 0.5 ? -1 : 1);
-      const cx = x1 + (x2 - x1) * t0 + px * dev;
-      const cy = y1 + (y2 - y1) * t0 + py * dev;
-      const ex = x1 + (x2 - x1) * t1, ey = y1 + (y2 - y1) * t1;
-      d += ` Q${f(cx)} ${f(cy)} ${f(ex)} ${f(ey)}`;
+  // Centreline points of the closed outline, clockwise from top-left.
+  function phylactereCentreline(o) {
+    const rand = phyRng(o.seed);
+    const cx = o.cx || 0, cy = o.cy || 0;
+    const w = o.width, h = o.height, r = o.cornerRadius;
+    const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - h / 2, y1 = cy + h / 2;
+    const scale = w / 350; // deviations quoted at 350 px width
+    const dev = () => (0.3 + rand() * 0.9) * o.roughness * scale * (rand() < 0.5 ? -1 : 1);
+    const pts = [];
+    // Edge with irregular knots 25-70 px apart (scaled), endpoints and knots
+    // deviating perpendicular, low frequency only.
+    function edge(ax, ay, bx, by) {
+      const len = Math.hypot(bx - ax, by - ay);
+      const px = -(by - ay) / (len || 1), py = (bx - ax) / (len || 1);
+      let d = 0;
+      while (true) {
+        d += (25 + rand() * 45) * Math.max(scale, 0.6);
+        if (d >= len - 12) break;
+        const t = d / len, e = dev();
+        pts.push([ax + (bx - ax) * t + px * e, ay + (by - ay) * t + py * e]);
+      }
+      pts.push([bx, by]);
     }
-    return d;
+    const rTL = r * (0.85 + rand() * 0.4), rTR = r * (0.85 + rand() * 0.4);
+    const rBR = r * (0.85 + rand() * 0.4), rBL = r * (0.85 + rand() * 0.4);
+    pts.push([x0 + rTL, y0]);
+    edge(x0 + rTL, y0, x1 - rTR, y0);
+    pts.push([x1 - rTR * 0.3, y0 + rTR * 0.3], [x1, y0 + rTR]);
+    edge(x1, y0 + rTR, x1, y1 - rBR);
+    pts.push([x1 - rBR * 0.3, y1 - rBR * 0.3], [x1 - rBR, y1]);
+    if (o.tail !== false && o.tailStyle === 'lightning') {
+      // Bottom edge right-to-left, interrupted by the canonical tail.
+      const tipX = o.tailTo ? o.tailTo[0] : null;
+      const tipY = o.tailTo ? o.tailTo[1] : y1 + o.tailLength;
+      let baseX = o.tailTo
+        ? Math.max(x0 + rBL + o.tailWidth * 2.4, Math.min(x1 - rBR - o.tailWidth * 1.2, tipX + o.tailWidth * 1.6))
+        : x0 + w * o.tailPosition;
+      const mirror = tipX !== null && tipX > baseX + o.tailWidth ? -1 : 1;
+      const sx = (o.tailWidth / 11) * mirror;
+      const sy = Math.max(0.4, (tipY - y1) / 44);
+      const tailPts = TAIL.map(([tx, ty]) => [baseX + tx * sx, y1 + ty * sy]);
+      if (tipX !== null) { // land the sharp tip exactly on the speaker point
+        const dx = tipX - tailPts[3][0];
+        tailPts[2][0] += dx * 0.5; tailPts[3][0] = tipX; tailPts[4][0] += dx * 0.5;
+      }
+      edge(x1 - rBR, y1, tailPts[6][0], y1);
+      // tail traversed right-to-left along the bottom edge
+      pts.sharp = new Set();
+      for (let i = 5; i >= 0; i--) { pts.sharp.add(pts.length); pts.push(tailPts[i]); }
+      edge(tailPts[0][0], y1, x0 + rBL, y1);
+    } else {
+      edge(x1 - rBR, y1, x0 + rBL, y1);
+    }
+    pts.push([x0 + rBL * 0.3, y1 - rBL * 0.3], [x0, y1 - rBL]);
+    edge(x0, y1 - rBL, x0, y0 + rTL);
+    pts.push([x0 + rTL * 0.3, y0 + rTL * 0.3]);
+    return pts;
   }
+
+  // Smooth closed path through centreline points (quadratic midpoints).
+  function phylactereSmooth(pts) {
+    const n = pts.length;
+    let d = `M${phyF((pts[0][0] + pts[n - 1][0]) / 2)} ${phyF((pts[0][1] + pts[n - 1][1]) / 2)}`;
+    for (let i = 0; i < n; i++) {
+      const p = pts[i], q = pts[(i + 1) % n];
+      if (pts.sharp && (pts.sharp.has(i) || pts.sharp.has((i + 1) % n))) {
+        d += ` L${phyF(p[0])} ${phyF(p[1])} L${phyF((p[0] + q[0]) / 2)} ${phyF((p[1] + q[1]) / 2)}`;
+      } else {
+        d += ` Q${phyF(p[0])} ${phyF(p[1])} ${phyF((p[0] + q[0]) / 2)} ${phyF((p[1] + q[1]) / 2)}`;
+      }
+    }
+    return d + ' Z';
+  }
+
+  // Variable-ink outline: offset centreline by local normals, width varying
+  // gradually (seeded, low frequency) around the nominal thickness.
+  function phylactereInk(pts, o) {
+    const rand = phyRng(o.seed + 7);
+    const n = pts.length;
+    const phase = rand() * 6.28, phase2 = rand() * 6.28;
+    const widthAt = (t) => o.strokeWidth * (1 + o.strokeVariation *
+      (Math.sin(t * 6.28 * 2 + phase) * 0.7 + Math.sin(t * 6.28 * 5 + phase2) * 0.3));
+    const outer = [], inner = [];
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n];
+      let dx = b[0] - a[0], dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+      const hw = widthAt(i / n) / 2;
+      outer.push([a[0] - dy * hw, a[1] + dx * hw], [b[0] - dy * hw, b[1] + dx * hw]);
+      inner.push([a[0] + dy * hw, a[1] - dx * hw], [b[0] + dy * hw, b[1] - dx * hw]);
+    }
+    const poly = (arr) => arr.map((p, i) => `${i ? 'L' : 'M'}${phyF(p[0])} ${phyF(p[1])}`).join(' ') + ' Z';
+    return poly(outer) + ' ' + poly(inner.reverse());
+  }
+
+
+  // Smooth closed path through centreline points (quadratic midpoints).
+  function phylactereSmooth(pts) {
+    const n = pts.length;
+    let d = `M${phyF((pts[0][0] + pts[n - 1][0]) / 2)} ${phyF((pts[0][1] + pts[n - 1][1]) / 2)}`;
+    for (let i = 0; i < n; i++) {
+      const p = pts[i], q = pts[(i + 1) % n];
+      if (pts.sharp && (pts.sharp.has(i) || pts.sharp.has((i + 1) % n))) {
+        d += ` L${phyF(p[0])} ${phyF(p[1])} L${phyF((p[0] + q[0]) / 2)} ${phyF((p[1] + q[1]) / 2)}`;
+      } else {
+        d += ` Q${phyF(p[0])} ${phyF(p[1])} ${phyF((p[0] + q[0]) / 2)} ${phyF((p[1] + q[1]) / 2)}`;
+      }
+    }
+    return d + ' Z';
+  }
+
+  // Variable-ink outline: offset centreline by local normals, width varying
+  // gradually (seeded, low frequency) around the nominal thickness.
+  function phylactereInk(pts, o) {
+    const rand = phyRng(o.seed + 7);
+    const n = pts.length;
+    const phase = rand() * 6.28, phase2 = rand() * 6.28;
+    const outer = [], inner = [];
+    for (let i = 0; i < n; i++) {
+      const p = pts[i], a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n];
+      let dx = b[0] - a[0], dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+      const t = i / n;
+      const wdt = o.strokeWidth * (1 + o.strokeVariation *
+        (Math.sin(t * 6.28 * 2 + phase) * 0.7 + Math.sin(t * 6.28 * 5 + phase2) * 0.3));
+      const hw = wdt / 2;
+      outer.push([p[0] - dy * hw, p[1] + dx * hw]);
+      inner.push([p[0] + dy * hw, p[1] - dx * hw]);
+    }
+    const poly = (arr) => arr.map((p, i) => `${i ? 'L' : 'M'}${phyF(p[0])} ${phyF(p[1])}`).join(' ') + ' Z';
+    return poly(outer) + ' ' + poly(inner.reverse());
+  }
+
+
+  // Smooth closed path through centreline points (quadratic midpoints).
+  function phylactereSmooth(pts) {
+    const n = pts.length;
+    let d = `M${phyF((pts[0][0] + pts[n - 1][0]) / 2)} ${phyF((pts[0][1] + pts[n - 1][1]) / 2)}`;
+    for (let i = 0; i < n; i++) {
+      const p = pts[i], q = pts[(i + 1) % n];
+      d += ` Q${phyF(p[0])} ${phyF(p[1])} ${phyF((p[0] + q[0]) / 2)} ${phyF((p[1] + q[1]) / 2)}`;
+    }
+    return d + ' Z';
+  }
+
+  // Variable-ink outline: offset centreline by local normals, width varying
+  // gradually (seeded, low frequency) around the nominal thickness.
+  function phylactereInk(pts, o) {
+    const rand = phyRng(o.seed + 7);
+    const n = pts.length;
+    const phase = rand() * 6.28, phase2 = rand() * 6.28;
+    const outer = [], inner = [];
+    for (let i = 0; i < n; i++) {
+      const p = pts[i], a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n];
+      let dx = b[0] - a[0], dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+      const t = i / n;
+      const wdt = o.strokeWidth * (1 + o.strokeVariation *
+        (Math.sin(t * 6.28 * 2 + phase) * 0.7 + Math.sin(t * 6.28 * 5 + phase2) * 0.3));
+      const hw = wdt / 2;
+      outer.push([p[0] - dy * hw, p[1] + dx * hw]);
+      inner.push([p[0] + dy * hw, p[1] - dx * hw]);
+    }
+    const poly = (arr) => arr.map((p, i) => `${i ? 'L' : 'M'}${phyF(p[0])} ${phyF(p[1])}`).join(' ') + ' Z';
+    return poly(outer) + ' ' + poly(inner.reverse());
+  }
+
 
   // Closed outline path for a bubble centred at (cx, cy).
   // opts: DEFAULTS fields + cx, cy, tailTo:[x,y] (speaker point, optional),
@@ -720,15 +874,18 @@
           const lines = String(v).split('\n');
           const w = Math.max(...lines.map((l) => l.length)) * size * 0.46 + 30 * k;
           const h = lines.length * size * 1.3 + 21 * k;
-          const d = phylacterePath({
+          const o = Object.assign({}, PHYLACTERE, {
             cx: x, cy: y, width: w, height: h,
-            cornerRadius: 5 * k, roughness: 0.8 * k,
-            tailWidth: 12 * k, tailLength: 42 * k, tailLean: -18 * k,
+            cornerRadius: 5 * k, roughness: 0.8,
+            strokeWidth: 1.7 * k,
+            tailWidth: 20 * k, tailLength: 42 * k, tailLean: -18 * k,
             seed: p.seed === undefined ? 42 : p.seed,
             tail: p.tail ? undefined : false,
             tailTo: p.tail || undefined,
           });
-          let out = `<path d="${d}" fill="#FFFFFF" stroke="#181818" stroke-width="${(1.7 * k).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"/>`;
+          const pts = phylactereCentreline(o);
+          let out = `<path d="${phylactereSmooth(pts)}" fill="#FFFFFF" stroke="none"/>`
+            + `<path d="${phylactereInk(pts, o)}" fill="#181818" fill-rule="evenodd" stroke="none"/>`;
           lines.forEach((l, i) => {
             out += text(x, y + (i - (lines.length - 1) / 2) * size * 1.3 + size * 0.36, l, size, '#181818', 'middle', 'bold', FONT_DIALOGUE);
           });
