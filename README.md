@@ -149,6 +149,34 @@ only in scenes that use it.
 | RGF-44 | ![weather_station](docs/rgfine/44-weather_station.png) | `rgfine_weather_station` | Station météo |
 | RGF-45 | ![thermometer](docs/rgfine/45-thermometer.png) | `rgfine_thermometer` | Thermomètre |
 
+## Category: biorgfine (10)
+
+Ten lab items separated from one picture and traced fine with vtracer
+(3x upscale, colour_precision 7), same treatment as RGfine. Native pack
+in `lib/biorgfine.cjs`: `require('./lib/engine.cjs');
+require('./lib/biorgfine.cjs');` then
+`s.add('biorgfine_compound_microscope', {...})`. Whole-object transforms
+only. Example scene: `scenes/biorgfine.cjs`. Sources in
+`assets/biorgfine/`: each item as traced `.svg` plus its original
+cropped `.png` (native resolution, white background removed),
+regenerated with `node tools/pack-biorgfine.cjs`. The pack is 1.7 MB,
+so load it only in scenes that use it.
+
+![biorgfine sheet](docs/biorgfine-sheet.png)
+
+| Code | Image | Id | Nom |
+|---|---|---|---|
+| BRGF-01 | ![compound_microscope](docs/biorgfine/01-compound_microscope.png) | `biorgfine_compound_microscope` | Microscope composé |
+| BRGF-02 | ![petri_dish](docs/biorgfine/02-petri_dish.png) | `biorgfine_petri_dish` | Boîte de Petri |
+| BRGF-03 | ![micropipette](docs/biorgfine/03-micropipette.png) | `biorgfine_micropipette` | Micropipette |
+| BRGF-04 | ![microcentrifuge](docs/biorgfine/04-microcentrifuge.png) | `biorgfine_microcentrifuge` | Microcentrifugeuse |
+| BRGF-05 | ![gel_electrophoresis](docs/biorgfine/05-gel_electrophoresis.png) | `biorgfine_gel_electrophoresis` | Électrophorèse sur gel |
+| BRGF-06 | ![inoculating_loop](docs/biorgfine/06-inoculating_loop.png) | `biorgfine_inoculating_loop` | Anse d'inoculation |
+| BRGF-07 | ![dissecting_kit](docs/biorgfine/07-dissecting_kit.png) | `biorgfine_dissecting_kit` | Kit de dissection |
+| BRGF-08 | ![test_tube_rack](docs/biorgfine/08-test_tube_rack.png) | `biorgfine_test_tube_rack` | Portoir de tubes à essai |
+| BRGF-09 | ![vortex_mixer](docs/biorgfine/09-vortex_mixer.png) | `biorgfine_vortex_mixer` | Vortex |
+| BRGF-10 | ![incubator](docs/biorgfine/10-incubator.png) | `biorgfine_incubator` | Incubateur |
+
 ## Category: original good (7 kept)
 
 The original hand-drawn components of the basis engine. These are native code, not
