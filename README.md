@@ -94,7 +94,7 @@ Thirty components separated from three pictures and traced fine with vtracer
 hatching survive. Native pack in `lib/rgfine.cjs`:
 `require('./lib/engine.cjs'); require('./lib/rgfine.cjs');` then
 `s.add('rgfine_matrix16', {...})`. Whole-object transforms only.
-Example scene: `scenes/rgfine.cjs`. Sources in `assets/rgfine/`,
+Example scene: `scenes/rgfine.cjs`. Sources in `assets/rgfine/`: each component as traced `.svg` plus its original cropped `.png` (native resolution, as cut from the sheet),
 regenerated with `node tools/pack-rgfine.cjs`. The pack is heavy
 (4.4 MB, the 16x16 matrix alone is 877 KB of LED dots), so load it
 only in scenes that use it.
