@@ -8,6 +8,14 @@ const root = path.resolve(__dirname, '..');
 const scenePath = process.argv[2] || 'scenes/demo.cjs';
 const engine = fs.readFileSync(path.join(root, 'lib/engine.cjs'), 'utf8');
 const sceneCode = fs.readFileSync(path.join(root, scenePath), 'utf8');
+// Inline any component packs the scene requires (editorial, esp32c3, bio…)
+// after the engine, so their components register before the scene runs.
+// In the browser they take the root.Engine branch; the scene's own
+// require() stub below then hands back the same engine object.
+const packs = [...sceneCode.matchAll(/require\(['"]\.\.\/lib\/([\w-]+)\.cjs['"]\)/g)]
+  .map((m) => m[1])
+  .filter((name, i, all) => name !== 'engine' && all.indexOf(name) === i)
+  .map((name) => fs.readFileSync(path.join(root, 'lib', `${name}.cjs`), 'utf8'));
 const scene = require(path.resolve(root, scenePath));
 const fontB64 = (f) => fs.readFileSync(path.join(root, 'lib/fonts', f)).toString('base64');
 
@@ -41,6 +49,7 @@ const html = `<!doctype html>
   <small>Scrub to inspect any frame — same code as the render.</small>
 </div>
 <script>${engine}</script>
+${packs.map((code) => `<script>${code}</script>`).join('\n')}
 <script>
   const module = { exports: {} };
   const require = () => window.Engine;

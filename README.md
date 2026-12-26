@@ -114,6 +114,23 @@ const { defineScene } = require('../lib/editorial.cjs');
 | ED-11 | <img src="docs/editorial/11-mosfet.png" width="60"> | `ed_mosfet` | MOSFET |
 | ED-12 | <img src="docs/editorial/12-relay.png" width="60"> | `ed_relay` | Relay |
 
+## ESP32-C3 SuperMini (traced)
+
+The ESP32-C3 SuperMini board, traced to SVG paths with vtracer from a cartoon
+picture (transparent background, pin labels as drawn: 5V, GND, 3V3, 1–16, TX, RX,
+BOOT, RESET). It lives in its own pack, `lib/esp32c3.cjs`, registering `esp32c3`
+into the basis engine, so scenes that do not use it do not carry its 670 paths.
+Whole-object transforms only (enter, idle, move, exit); source SVG in
+`assets/esp32c3-supermini.svg`, regenerated with `node tools/pack-esp32c3.cjs`,
+example scene `scenes/esp32c3.cjs`.
+
+```js
+const { defineScene } = require('../lib/esp32c3.cjs');
+// s.add('esp32c3', { x: 500, y: 900, scale: 3, enter: 0.2, idle: 'bob' })
+```
+
+<img src="docs/esp32c3.png" width="220">
+
 ## Extension: the education library
 
 On top of the original engine sits an extension (`lib/education.cjs`, same API):
