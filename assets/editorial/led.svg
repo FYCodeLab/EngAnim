@@ -5,7 +5,7 @@
 <path id="cathode" d="M136 191 H150 V235 L148 239 V337 Q148 343 143 343 Q138 343 138 337 V239 L136 235 Z" fill="#d5d7d6"/>
 <path id="lens" d="M70 183 V91 A50 50 0 0 1 170 91 V183 Z" fill="#ed3832"/>
 <path d="M157 61 Q166 75 166 94 V181 H157 Z" fill="#db2928" stroke="none"/>
-<path d="M98 183 L98 150 L84 183 Z M143 183 L143 150 L157 183 Z" fill="#c62828" stroke="#a51f20" stroke-width="3"/><g id="leadframe" stroke="#a51f20" stroke-width="3" fill="none"><path d="M98 183 V145 H122 L115 154 V183"/><path d="M143 183 V135 H135 L123 153 H143"/><path d="M117 147 Q121 132 133 138" stroke-width="2"/></g>
+<g id="leadframe" stroke="#a51f20" stroke-width="3" fill="none"><path d="M98 183 V145 H122 L115 154 V183"/><path d="M143 183 V135 H135 L123 153 H143"/><path d="M117 147 Q121 132 133 138" stroke-width="2"/></g>
 <path d="M85 88 Q88 67 106 60" stroke="#ffbcb0" stroke-width="8" fill="none"/>
 <path id="flange" d="M70 180 H170 Q178 180 178 188 V198 H69 Q62 198 62 191 V188 Q62 180 70 180 Z" fill="#ef4038"/>
 </g></svg>

@@ -779,7 +779,7 @@
 <path d="M54 46 L146 46 L134 64 L66 64 Z"/><path d="M146 50 L146 116 L126 104 L126 66 Z"/>
 <path d="M146 120 L146 186 L126 170 L126 132 Z"/><path d="M54 190 L146 190 L134 172 L66 172 Z"/>
 <path d="M54 120 L74 132 L74 170 L54 186 Z"/><path d="M54 50 L74 66 L74 104 L54 116 Z"/>
-<path d="M56 116 L144 116 L132 130 L68 130 Z"/></g></g></g>` };
+<path d="M52 123 L66 112 L134 112 L148 123 L134 134 L66 134 Z"/></g></g></g>` };
 
   return { defineScene, COMPONENTS, at, track, pulse, blink, clamp, mix, EASE };
 });
