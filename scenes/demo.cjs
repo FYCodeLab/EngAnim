@@ -70,7 +70,7 @@ module.exports = defineScene(
     // Glove shows each component in turn, beside it, never overlapping it.
     const GLOVE = [
       [655, 575, 0, false],    // ESP32, from the right
-      [515, 500, 0, true],     // HC-SR04, from the left (flipped)
+      [550, 500, 0, true],     // HC-SR04, from the left (flipped)
       [905, 855, -55, false],  // LED, from above-right
       [455, 905, -35, false],  // button, from above-right
       [455, 905, -35, false],  // button pressed
