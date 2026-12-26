@@ -209,7 +209,7 @@ Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 
 ## Notes
 
-- Speech bubbles (phylacteres): procedural generator in `lib/bubble.cjs` (`speechBubble(text, opts)`, `bubblePath(opts)`), also built into `s.bubble(...)`. Nearly rectangular, thin ink (#181818), subtle seeded edge deviations, integrated lightning tail only when a speaker point is given, constant seed during animation.
+- Speech bubbles (phylacteres): procedural generator in `lib/bubble.cjs` (`speechBubble(text, opts)`, `bubblePath(opts)`), also built into `s.bubble(...)`. Nearly rectangular, thin ink (#181818), subtle seeded edge deviations, integrated lightning tail only when a speaker point is given, constant seed during animation. Full specification: [docs/PHYLACTERE.md](docs/PHYLACTERE.md).
 - Style: ligne claire / Herge album page (ink outlines, flat colours, white page, coloured panels). Text printed inside components uses a regular sans font; dialogue/captions use Kalam and titles/labels use Bangers, both SIL Open Font License 1.1, distributed in lib/fonts/ and docs/fonts/ with their licences.
 
 - Artwork: generated icon sheets, traced to SVG paths (`assets/svg`), with transparent PNG crops (`assets/png`). Some traces have rough edges or minor cropping; not wiring-grade.
