@@ -87,26 +87,6 @@ robot hand grip, crane lift, LED matrix patterns...). Use them with
 | OG-18 | <img src="docs/original/18-oled.png" width="90"> | `oled` | original good |
 | OG-23 | <img src="docs/original/23-robotcrane.png" width="90"> | `robotcrane` | original good |
 
-## Category: bio (12)
-
-Biology components in ligne claire, native code in `lib/bio.cjs`. Load after the basis engine: `require('./lib/engine.cjs'); require('./lib/bio.cjs');` then `s.add('bio_eppendorf', {...})`. Example scene: `scenes/bio.cjs`.
-
-![Bio sheet](docs/bio-sheet.png)
-
-| Code | Image | Id | Name |
-|---|---|---|---|
-| BIO-01 | ![eppendorf](docs/bio/01-eppendorf.png) | `bio_eppendorf` | Eppendorf |
-| BIO-02 | ![falcon](docs/bio/02-falcon.png) | `bio_falcon` | Falcon |
-| BIO-03 | ![cell](docs/bio/03-cell.png) | `bio_cell` | Cellule |
-| BIO-04 | ![dna](docs/bio/04-dna.png) | `bio_dna` | ADN |
-| BIO-05 | ![flowcytometer](docs/bio/05-flowcytometer.png) | `bio_flowcytometer` | Cytomètre |
-| BIO-06 | ![pipette](docs/bio/06-pipette.png) | `bio_pipette` | Pipette |
-| BIO-07 | ![petri](docs/bio/07-petri.png) | `bio_petri` | Boîte de Petri |
-| BIO-08 | ![microscope](docs/bio/08-microscope.png) | `bio_microscope` | Microscope |
-| BIO-09 | ![flask](docs/bio/09-flask.png) | `bio_flask` | Erlenmeyer |
-| BIO-10 | ![centrifuge](docs/bio/10-centrifuge.png) | `bio_centrifuge` | Centrifugeuse |
-| BIO-11 | ![bacteria](docs/bio/11-bacteria.png) | `bio_bacteria` | Bactérie |
-| BIO-12 | ![antibody](docs/bio/12-antibody.png) | `bio_antibody` | Anticorps |
 
 ## Category: editorial (8 kept)
 
@@ -154,9 +134,7 @@ Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 
 | # | Image | id | Category | Kind |
 |---|---|---|---|---|
-| 1 | <img src="docs/images/001-alarm.png" width="90"> | `alarm` | Robots and vehicles | traced vector |
 | 2 | <img src="docs/images/002-arduino.png" width="90"> | `arduino` | Boards and electronics | original native |
-| 3 | <img src="docs/images/003-barrier.png" width="90"> | `barrier` | Robots and vehicles | native functional |
 | 4 | <img src="docs/images/004-battery.png" width="90"> | `battery` | Power and tools | original native |
 | 5 | <img src="docs/images/005-battery9v.png" width="90"> | `battery9v` | Power and tools | traced vector |
 | 6 | <img src="docs/images/006-batteryholder.png" width="90"> | `batteryholder` | Power and tools | traced vector |
@@ -168,18 +146,14 @@ Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 | 12 | <img src="docs/images/012-button.png" width="90"> | `button` | Inputs and sensors | original native |
 | 13 | <img src="docs/images/013-buzzer.png" width="90"> | `buzzer` | Sensors and actuators | original native |
 | 14 | <img src="docs/images/014-camera.png" width="90"> | `camera` | Sensors and actuators | traced vector |
-| 15 | <img src="docs/images/015-capacitor.png" width="90"> | `capacitor` | Boards and electronics | original native |
 | 16 | <img src="docs/images/016-ceramiccapacitor.png" width="90"> | `ceramiccapacitor` | Boards and electronics | traced vector |
 | 17 | <img src="docs/images/017-compass.png" width="90"> | `compass` | Sensors and actuators | traced vector |
-| 18 | <img src="docs/images/018-conveyor.png" width="90"> | `conveyor` | Robots and vehicles | traced vector |
 | 19 | <img src="docs/images/019-crocodile.png" width="90"> | `crocodile` | Power and tools | traced vector |
-| 20 | <img src="docs/images/020-crystal.png" width="90"> | `crystal` | Boards and electronics | traced vector |
 | 21 | <img src="docs/images/021-cutters.png" width="90"> | `cutters` | Power and tools | traced vector |
 | 22 | <img src="docs/images/022-dcmotor.png" width="90"> | `dcmotor` | Sensors and actuators | original native |
 | 23 | <img src="docs/images/023-dht.png" width="90"> | `dht` | Inputs and sensors | original native |
 | 24 | <img src="docs/images/024-diode.png" width="90"> | `diode` | Boards and electronics | original native |
 | 25 | <img src="docs/images/025-dip.png" width="90"> | `dip` | Boards and electronics | traced vector |
-| 26 | <img src="docs/images/026-doorlock.png" width="90"> | `doorlock` | Robots and vehicles | traced vector |
 | 27 | <img src="docs/images/027-drone.png" width="90"> | `drone` | Robots and vehicles | native functional |
 | 28 | <img src="docs/images/028-electromagnet.png" width="90"> | `electromagnet` | Concept objects | traced vector |
 | 29 | <img src="docs/images/029-encoder.png" width="90"> | `encoder` | Inputs and sensors | native functional |
@@ -189,17 +163,9 @@ Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 | 33 | <img src="docs/images/033-flame.png" width="90"> | `flame` | Sensors and actuators | traced vector |
 | 34 | <img src="docs/images/034-fuse.png" width="90"> | `fuse` | Boards and electronics | traced vector |
 | 35 | <img src="docs/images/035-gas.png" width="90"> | `gas` | Sensors and actuators | traced vector |
-| 36 | <img src="docs/images/036-gears.png" width="90"> | `gears` | Concept objects | native functional |
-| 37 | <img src="docs/images/037-glove.png" width="90"> | `glove` | Power and tools | original native |
-| 38 | <img src="docs/images/038-gps.png" width="90"> | `gps` | Sensors and actuators | traced vector |
-| 39 | <img src="docs/images/039-gripper.png" width="90"> | `gripper` | Robots and vehicles | native functional |
-| 40 | <img src="docs/images/040-hall.png" width="90"> | `hall` | Inputs and sensors | traced vector |
 | 41 | <img src="docs/images/041-hcsr04.png" width="90"> | `hcsr04` | Inputs and sensors | original native |
 | 42 | <img src="docs/images/042-house.png" width="90"> | `house` | Concept objects | traced vector |
 | 43 | <img src="docs/images/043-humanoid.png" width="90"> | `humanoid` | Robots and vehicles | traced vector |
-| 44 | <img src="docs/images/044-imu.png" width="90"> | `imu` | Sensors and actuators | traced vector |
-| 45 | <img src="docs/images/045-inductor.png" width="90"> | `inductor` | Boards and electronics | traced vector |
-| 46 | <img src="docs/images/046-irremote.png" width="90"> | `irremote` | Inputs and sensors | traced vector |
 | 47 | <img src="docs/images/047-irsensor.png" width="90"> | `irsensor` | Inputs and sensors | traced vector |
 | 48 | <img src="docs/images/048-joystick.png" width="90"> | `joystick` | Inputs and sensors | original native |
 | 49 | <img src="docs/images/049-jumper.png" width="90"> | `jumper` | Power and tools | traced vector |
@@ -207,48 +173,25 @@ Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 | 51 | <img src="docs/images/051-laptop.png" width="90"> | `laptop` | Power and tools | original native |
 | 52 | <img src="docs/images/052-lcd.png" width="90"> | `lcd` | Sensors and actuators | native functional |
 | 53 | <img src="docs/images/053-ldr.png" width="90"> | `ldr` | Inputs and sensors | original native |
-| 54 | <img src="docs/images/054-led.png" width="90"> | `led` | Boards and electronics | original native |
-| 55 | <img src="docs/images/055-lever.png" width="90"> | `lever` | Concept objects | native functional |
 | 56 | <img src="docs/images/056-liion.png" width="90"> | `liion` | Power and tools | traced vector |
 | 57 | <img src="docs/images/057-linebot.png" width="90"> | `linebot` | Robots and vehicles | traced vector |
-| 58 | <img src="docs/images/058-linesensor.png" width="90"> | `linesensor` | Inputs and sensors | traced vector |
-| 59 | <img src="docs/images/059-magnet.png" width="90"> | `magnet` | Concept objects | traced vector |
-| 60 | <img src="docs/images/060-matrix16.png" width="90"> | `matrix16` | Boards and electronics | original native |
 | 61 | <img src="docs/images/061-microbit.png" width="90"> | `microbit` | Boards and electronics | traced vector |
 | 62 | <img src="docs/images/062-microphone.png" width="90"> | `microphone` | Inputs and sensors | traced vector |
-| 63 | <img src="docs/images/063-mosfet.png" width="90"> | `mosfet` | Boards and electronics | traced vector |
-| 64 | <img src="docs/images/064-motordriver.png" width="90"> | `motordriver` | Boards and electronics | traced vector |
 | 65 | <img src="docs/images/065-multimeter.png" width="90"> | `multimeter` | Power and tools | native functional |
 | 66 | <img src="docs/images/066-ne555.png" width="90"> | `ne555` | Boards and electronics | original native |
-| 67 | <img src="docs/images/067-neopixel.png" width="90"> | `neopixel` | Boards and electronics | original native |
-| 68 | <img src="docs/images/068-obstacle.png" width="90"> | `obstacle` | Concept objects | traced vector |
-| 69 | <img src="docs/images/069-obstaclebot.png" width="90"> | `obstaclebot` | Robots and vehicles | traced vector |
-| 70 | <img src="docs/images/070-oled.png" width="90"> | `oled` | Sensors and actuators | original native |
-| 71 | <img src="docs/images/071-opamp.png" width="90"> | `opamp` | Boards and electronics | traced vector |
-| 72 | <img src="docs/images/072-optocoupler.png" width="90"> | `optocoupler` | Boards and electronics | traced vector |
 | 73 | <img src="docs/images/073-oscilloscope.png" width="90"> | `oscilloscope` | Power and tools | native functional |
 | 74 | <img src="docs/images/074-pico.png" width="90"> | `pico` | Boards and electronics | traced vector |
 | 72 | <img src="docs/images/076-plant.png" width="90"> | `plant` | Concept objects | traced vector |
-| 78 | <img src="docs/images/078-powerbank.png" width="90"> | `powerbank` | Power and tools | traced vector |
-| 79 | <img src="docs/images/079-pulley.png" width="90"> | `pulley` | Concept objects | traced vector |
 | 80 | <img src="docs/images/080-pump.png" width="90"> | `pump` | Sensors and actuators | traced vector |
 | 81 | <img src="docs/images/081-rainsensor.png" width="90"> | `rainsensor` | Inputs and sensors | traced vector |
-| 82 | <img src="docs/images/082-rccar.png" width="90"> | `rccar` | Robots and vehicles | original native |
 | 83 | <img src="docs/images/083-rcplane.png" width="90"> | `rcplane` | Robots and vehicles | original native |
 | 84 | <img src="docs/images/084-regulator.png" width="90"> | `regulator` | Boards and electronics | traced vector |
-| 86 | <img src="docs/images/086-resistor.png" width="90"> | `resistor` | Boards and electronics | original native |
-| 87 | <img src="docs/images/087-rfid.png" width="90"> | `rfid` | Sensors and actuators | traced vector |
-| 88 | <img src="docs/images/088-rgbled.png" width="90"> | `rgbled` | Boards and electronics | native functional |
 | 89 | <img src="docs/images/089-robotarm.png" width="90"> | `robotarm` | Robots and vehicles | native functional |
 | 90 | <img src="docs/images/090-robotdog.png" width="90"> | `robotdog` | Robots and vehicles | traced vector |
 | 91 | <img src="docs/images/091-robothand.png" width="90"> | `robothand` | Robots and vehicles | original native |
-| 92 | <img src="docs/images/092-rocket.png" width="90"> | `rocket` | Robots and vehicles | traced vector |
-| 93 | <img src="docs/images/093-screwdriver.png" width="90"> | `screwdriver` | Power and tools | traced vector |
 | 94 | <img src="docs/images/094-servo.png" width="90"> | `servo` | Sensors and actuators | original native |
 | 95 | <img src="docs/images/095-sevenseg.png" width="90"> | `sevenseg` | Boards and electronics | original native |
 | 96 | <img src="docs/images/096-slide.png" width="90"> | `slide` | Inputs and sensors | native functional |
-| 97 | <img src="docs/images/097-smartlamp.png" width="90"> | `smartlamp` | Robots and vehicles | traced vector |
-| 98 | <img src="docs/images/098-smartphone.png" width="90"> | `smartphone` | Power and tools | traced vector |
 | 99 | <img src="docs/images/099-soilmoisture.png" width="90"> | `soilmoisture` | Inputs and sensors | traced vector |
 | 101 | <img src="docs/images/101-solderingiron.png" width="90"> | `solderingiron` | Power and tools | traced vector |
 | 103 | <img src="docs/images/103-speaker.png" width="90"> | `speaker` | Sensors and actuators | native functional |
@@ -270,4 +213,25 @@ Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 
 - Artwork: generated icon sheets, traced to SVG paths (`assets/svg`), with transparent PNG crops (`assets/png`). Some traces have rough edges or minor cropping; not wiring-grade.
 
-- Validation: 250 ids, 750 frames, no failures (`validation.json`).
+- Validation: 141 extension ids after review rounds 1-2 (`validation.json`).
+
+## Category: bio (12, experimental)
+
+Experimental biology components in ligne claire, still being evaluated, native code in `lib/bio.cjs`. Load after the basis engine: `require('./lib/engine.cjs'); require('./lib/bio.cjs');` then `s.add('bio_eppendorf', {...})`. Example scene: `scenes/bio.cjs`.
+
+![Bio sheet](docs/bio-sheet.png)
+
+| Code | Image | Id | Name |
+|---|---|---|---|
+| BIO-01 | ![eppendorf](docs/bio/01-eppendorf.png) | `bio_eppendorf` | Eppendorf |
+| BIO-02 | ![falcon](docs/bio/02-falcon.png) | `bio_falcon` | Falcon |
+| BIO-03 | ![cell](docs/bio/03-cell.png) | `bio_cell` | Cellule |
+| BIO-04 | ![dna](docs/bio/04-dna.png) | `bio_dna` | ADN |
+| BIO-05 | ![flowcytometer](docs/bio/05-flowcytometer.png) | `bio_flowcytometer` | Cytomètre |
+| BIO-06 | ![pipette](docs/bio/06-pipette.png) | `bio_pipette` | Pipette |
+| BIO-07 | ![petri](docs/bio/07-petri.png) | `bio_petri` | Boîte de Petri |
+| BIO-08 | ![microscope](docs/bio/08-microscope.png) | `bio_microscope` | Microscope |
+| BIO-09 | ![flask](docs/bio/09-flask.png) | `bio_flask` | Erlenmeyer |
+| BIO-10 | ![centrifuge](docs/bio/10-centrifuge.png) | `bio_centrifuge` | Centrifugeuse |
+| BIO-11 | ![bacteria](docs/bio/11-bacteria.png) | `bio_bacteria` | Bactérie |
+| BIO-12 | ![antibody](docs/bio/12-antibody.png) | `bio_antibody` | Anticorps |
