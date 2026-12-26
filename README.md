@@ -56,6 +56,41 @@ module.exports = defineScene(
 Other original-engine scenes: `scenes/showcase.cjs` (12 components as an album page),
 `scenes/catalogue.cjs` (labelled catalogue), `scenes/demo.cjs` (same as the ESP32 example).
 
+## Category: original good (23)
+
+The original hand-drawn components of the basis engine. These are native code, not
+traced artwork: every part animates internally (ESP32 mood and gaze, servo horn,
+robot hand grip, crane lift, LED matrix patterns...). Use them with
+`require('../lib/engine.cjs')`.
+
+![Original good sheet](docs/original-good-sheet.png)
+
+| # | Image | id | Category |
+|---|---|---|---|
+| OG-01 | <img src="docs/original/01-esp32.png" width="90"> | `esp32` | original good |
+| OG-02 | <img src="docs/original/02-matrix16.png" width="90"> | `matrix16` | original good |
+| OG-03 | <img src="docs/original/03-led.png" width="90"> | `led` | original good |
+| OG-04 | <img src="docs/original/04-resistor.png" width="90"> | `resistor` | original good |
+| OG-05 | <img src="docs/original/05-button.png" width="90"> | `button` | original good |
+| OG-06 | <img src="docs/original/06-hcsr04.png" width="90"> | `hcsr04` | original good |
+| OG-07 | <img src="docs/original/07-arduino.png" width="90"> | `arduino` | original good |
+| OG-08 | <img src="docs/original/08-breadboard.png" width="90"> | `breadboard` | original good |
+| OG-09 | <img src="docs/original/09-laptop.png" width="90"> | `laptop` | original good |
+| OG-10 | <img src="docs/original/10-battery.png" width="90"> | `battery` | original good |
+| OG-11 | <img src="docs/original/11-glove.png" width="90"> | `glove` | original good |
+| OG-12 | <img src="docs/original/12-capacitor.png" width="90"> | `capacitor` | original good |
+| OG-13 | <img src="docs/original/13-transistor.png" width="90"> | `transistor` | original good |
+| OG-14 | <img src="docs/original/14-relay.png" width="90"> | `relay` | original good |
+| OG-15 | <img src="docs/original/15-servo.png" width="90"> | `servo` | original good |
+| OG-16 | <img src="docs/original/16-potentiometer.png" width="90"> | `potentiometer` | original good |
+| OG-17 | <img src="docs/original/17-buzzer.png" width="90"> | `buzzer` | original good |
+| OG-18 | <img src="docs/original/18-oled.png" width="90"> | `oled` | original good |
+| OG-19 | <img src="docs/original/19-dht.png" width="90"> | `dht` | original good |
+| OG-20 | <img src="docs/original/20-rccar.png" width="90"> | `rccar` | original good |
+| OG-21 | <img src="docs/original/21-rcplane.png" width="90"> | `rcplane` | original good |
+| OG-22 | <img src="docs/original/22-robothand.png" width="90"> | `robothand` | original good |
+| OG-23 | <img src="docs/original/23-robotcrane.png" width="90"> | `robotcrane` | original good |
+
 ## Extension: the education library
 
 On top of the original engine sits an extension (`lib/education.cjs`, same API):
