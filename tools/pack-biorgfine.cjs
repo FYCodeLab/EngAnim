@@ -9,7 +9,12 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const ORDER = ['compound_microscope', 'petri_dish', 'micropipette',
                'microcentrifuge', 'gel_electrophoresis', 'inoculating_loop',
-               'dissecting_kit', 'test_tube_rack', 'vortex_mixer', 'incubator'];
+               'dissecting_kit', 'test_tube_rack', 'vortex_mixer', 'incubator',
+               'eppendorf_02ml', 'falcon_5ml', 'falcon_50ml',
+               'stripette_5ml', 'stripette_10ml',
+               'falcon_15ml', 'falcon_50ml_capped', 'eppendorf_15ml',
+               'eppendorf_05ml', 'eppendorf_02ml_closed', 'plastic_pipettes',
+               'pipetboy', 'tip_100ul', 'tip_1000ul', 'dmem_bottle'];
 
 const entries = ORDER.map((name) => {
   const svg = fs.readFileSync(path.join(root, 'assets/biorgfine', `${name}.svg`), 'utf8');
