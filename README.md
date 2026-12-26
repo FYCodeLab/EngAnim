@@ -62,6 +62,7 @@ Real trial folders, each with its script, MP4 and files, plus a playable demo pa
 | Trial | Demo | Files |
 |---|---|---|
 | K1000 assemblage V4 | [demo](https://fycodelab.github.io/EngAnim/trials/k1000-v4/) | [trials/k1000-v4](trials/k1000-v4) |
+| Branchement K1000 V2 | [demo](https://fycodelab.github.io/EngAnim/trials/k1000-branchement-v2/) | [trials/k1000-branchement-v2](trials/k1000-branchement-v2) |
 
 ## Category: original good (7 kept)
 
