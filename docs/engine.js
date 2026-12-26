@@ -483,7 +483,7 @@
           for (let i = 0; i < 40; i++) {
             const a = (i / 40) * Math.PI * 2;
             const c = Math.cos(a), sn = Math.sin(a), e = lc() ? 0.26 : 0.62;
-            const wob = 1 + 0.006 * Math.sin(a * 3 + 1.7) + 0.004 * Math.sin(a * 7);
+            const wob = 1 + 0.016 * Math.sin(a * 3 + 1.7) + 0.010 * Math.sin(a * 5 + 0.6) + 0.006 * Math.sin(a * 9);
             pts.push([
               x + Math.sign(c) * Math.pow(Math.abs(c), e) * (w / 2) * wob,
               y + Math.sign(sn) * Math.pow(Math.abs(sn), e) * (h / 2) * wob,
@@ -491,13 +491,15 @@
           }
           const oval = 'M' + pts.map((q) => q.map((n) => n.toFixed(1)).join(' ')).join(' L') + ' Z';
           let out = '';
+          out += path(oval, '#fffdf5', INK, 3.5);
           if (p.tail) {
             const [tx, ty] = p.tail;
-            const bx = x - w * 0.18, by = y + h / 2 - 10;
-            out += path(`M${bx - 20} ${by} L${tx} ${ty} L${bx + 24} ${by - 2} Z`,
+            // Lightning tail, as in the albums: two jagged segments to the speaker.
+            const bx = x - w * 0.18, by = y + h / 2 - 8;
+            const mx = bx + (tx - bx) * 0.45 + 16, my = by + (ty - by) * 0.5;
+            out += path(`M${bx - 22} ${by} L${mx} ${my} L${mx - 14} ${my + 4} L${tx} ${ty} L${mx + 10} ${my - 6} L${bx + 26} ${by - 4} Z`,
               '#fffdf5', INK, 3.5);
           }
-          out += path(oval, '#fffdf5', INK, 3.5);
           lines.forEach((l, i) => {
             out += text(x, y + (i - (lines.length - 1) / 2) * size * 1.22 + size * 0.36, l, size, INK, 'middle', 'bold', FONT_DIALOGUE);
           });
