@@ -1,7 +1,7 @@
-# biorgfine catalogue (89)
+# biorgfine catalogue (95)
 
-The full biorgfine catalogue: eighty-nine lab items separated from
-eleven pictures and traced fine with vtracer (3x upscale,
+The full biorgfine catalogue: ninety-five lab items separated from
+twelve pictures and traced fine with vtracer (3x upscale,
 colour_precision 7), same treatment as RGfine. Back to the
 [README](README.md). Live gallery:
 https://fycodelab.github.io/EngAnim/biorgfine.html
@@ -13,7 +13,7 @@ transforms only. Example scene: `scenes/biorgfine.cjs`. Sources in
 `assets/biorgfine/`: each item as traced `.svg` plus its original
 cropped `.png` (native resolution, white background removed),
 regenerated with `node tools/pack-biorgfine.cjs`. The pack is
-15.2 MB, so load it only in scenes that use it.
+16.6 MB, so load it only in scenes that use it.
 
 ![biorgfine sheet](docs/biorgfine-sheet.png)
 
@@ -108,3 +108,9 @@ regenerated with `node tools/pack-biorgfine.cjs`. The pack is
 | BRGF-87 | ![arrow_next_step](docs/biorgfine/87-arrow_next_step.png) | `biorgfine_arrow_next_step` | Flèche étape suivante |
 | BRGF-88 | ![arrow_discard](docs/biorgfine/88-arrow_discard.png) | `biorgfine_arrow_discard` | Flèche jeter / déchets |
 | BRGF-89 | ![arrow_loop](docs/biorgfine/89-arrow_loop.png) | `biorgfine_arrow_loop` | Flèche boucle / répéter |
+| BRGF-90 | ![neuron](docs/biorgfine/90-neuron.png) | `biorgfine_neuron` | Neurone |
+| BRGF-91 | ![fibroblast](docs/biorgfine/91-fibroblast.png) | `biorgfine_fibroblast` | Fibroblaste |
+| BRGF-92 | ![epithelial_cell](docs/biorgfine/92-epithelial_cell.png) | `biorgfine_epithelial_cell` | Cellule épithéliale |
+| BRGF-93 | ![macrophage](docs/biorgfine/93-macrophage.png) | `biorgfine_macrophage` | Macrophage |
+| BRGF-94 | ![cardiomyocyte](docs/biorgfine/94-cardiomyocyte.png) | `biorgfine_cardiomyocyte` | Cardiomyocyte |
+| BRGF-95 | ![adipocyte](docs/biorgfine/95-adipocyte.png) | `biorgfine_adipocyte` | Adipocyte |

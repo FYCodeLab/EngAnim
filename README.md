@@ -149,9 +149,9 @@ only in scenes that use it.
 | RGF-44 | ![weather_station](docs/rgfine/44-weather_station.png) | `rgfine_weather_station` | Station météo |
 | RGF-45 | ![thermometer](docs/rgfine/45-thermometer.png) | `rgfine_thermometer` | Thermomètre |
 
-## Category: biorgfine (89)
+## Category: biorgfine (95)
 
-Eighty-nine lab items separated from eleven pictures and traced fine
+Ninety-five lab items separated from twelve pictures and traced fine
 with vtracer (3x upscale, colour_precision 7), same treatment as
 RGfine. Native pack in `lib/biorgfine.cjs`:
 `require('./lib/engine.cjs'); require('./lib/biorgfine.cjs');` then
@@ -160,7 +160,7 @@ transforms only. Example scene: `scenes/biorgfine.cjs`. Sources in
 `assets/biorgfine/`: each item as traced `.svg` plus its original
 cropped `.png` (native resolution, white background removed),
 regenerated with `node tools/pack-biorgfine.cjs`. The pack is
-15.2 MB, so load it only in scenes that use it.
+16.6 MB, so load it only in scenes that use it.
 
 ![compound_microscope](docs/biorgfine/01-compound_microscope.png) ![micropipette](docs/biorgfine/03-micropipette.png) ![plate_96_well](docs/biorgfine/45-plate_96_well.png) ![confocal_microscope](docs/biorgfine/48-confocal_microscope.png) ![malassez_chamber](docs/biorgfine/51-malassez_chamber.png) ![freezer_minus80](docs/biorgfine/56-freezer_minus80.png)
 

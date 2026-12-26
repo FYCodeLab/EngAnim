@@ -38,7 +38,9 @@ const ORDER = ['compound_microscope', 'petri_dish', 'micropipette',
                'arrow_aspirate', 'arrow_pipette_up_down',
                'arrow_centrifuge', 'arrow_vortex', 'arrow_incubate',
                'arrow_aliquot', 'arrow_decant', 'arrow_next_step',
-               'arrow_discard', 'arrow_loop'];
+               'arrow_discard', 'arrow_loop', 'neuron', 'fibroblast',
+               'epithelial_cell', 'macrophage', 'cardiomyocyte',
+               'adipocyte'];
 
 const entries = ORDER.map((name) => {
   const svg = fs.readFileSync(path.join(root, 'assets/biorgfine', `${name}.svg`), 'utf8');
