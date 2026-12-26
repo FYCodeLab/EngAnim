@@ -27,7 +27,14 @@ const ORDER = ['compound_microscope', 'petri_dish', 'micropipette',
                'zoe_biorad_microscope', 'malassez_chamber',
                'microscope_slide', 'cover_slip',
                'micropipette_yellow_tip', 'freezing_tube',
-               'freezer_minus80', 'fridge_freezer'];
+               'freezer_minus80', 'fridge_freezer', 'microfluidic_chip',
+               'reagent_reservoir', 'cryobox_freezer_rack',
+               'mr_frosty_container', 'parafilm_roll', 'kimwipes',
+               'cerebral_organoid', 'liver_organoid', 'gut_organoid',
+               'bacteria', 'cell', 'erythrocyte', 'graduated_cylinder',
+               'volumetric_flask', 'erlenmeyer_flask', 'glass_beaker',
+               'lab_bottle', 'nitrile_gloves', 'lab_coat',
+               'safety_goggles'];
 
 const entries = ORDER.map((name) => {
   const svg = fs.readFileSync(path.join(root, 'assets/biorgfine', `${name}.svg`), 'utf8');

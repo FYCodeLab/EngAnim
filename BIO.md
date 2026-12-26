@@ -1,7 +1,7 @@
-# biorgfine catalogue (57)
+# biorgfine catalogue (77)
 
-The full biorgfine catalogue: fifty-seven lab items separated from
-seven pictures and traced fine with vtracer (3x upscale,
+The full biorgfine catalogue: seventy-seven lab items separated from
+ten pictures and traced fine with vtracer (3x upscale,
 colour_precision 7), same treatment as RGfine. Back to the
 [README](README.md). Live gallery:
 https://fycodelab.github.io/EngAnim/biorgfine.html
@@ -13,7 +13,7 @@ transforms only. Example scene: `scenes/biorgfine.cjs`. Sources in
 `assets/biorgfine/`: each item as traced `.svg` plus its original
 cropped `.png` (native resolution, white background removed),
 regenerated with `node tools/pack-biorgfine.cjs`. The pack is
-10.1 MB, so load it only in scenes that use it.
+15.0 MB, so load it only in scenes that use it.
 
 ![biorgfine sheet](docs/biorgfine-sheet.png)
 
@@ -76,3 +76,23 @@ regenerated with `node tools/pack-biorgfine.cjs`. The pack is
 | BRGF-55 | ![freezing_tube](docs/biorgfine/55-freezing_tube.png) | `biorgfine_freezing_tube` | Tube de congélation |
 | BRGF-56 | ![freezer_minus80](docs/biorgfine/56-freezer_minus80.png) | `biorgfine_freezer_minus80` | Congélateur -80 °C |
 | BRGF-57 | ![fridge_freezer](docs/biorgfine/57-fridge_freezer.png) | `biorgfine_fridge_freezer` | Réfrigérateur-congélateur |
+| BRGF-58 | ![microfluidic_chip](docs/biorgfine/58-microfluidic_chip.png) | `biorgfine_microfluidic_chip` | Puce microfluidique |
+| BRGF-59 | ![reagent_reservoir](docs/biorgfine/59-reagent_reservoir.png) | `biorgfine_reagent_reservoir` | Réservoir à réactif |
+| BRGF-60 | ![cryobox_freezer_rack](docs/biorgfine/60-cryobox_freezer_rack.png) | `biorgfine_cryobox_freezer_rack` | Cryoboîte et rack de congélateur |
+| BRGF-61 | ![mr_frosty_container](docs/biorgfine/61-mr_frosty_container.png) | `biorgfine_mr_frosty_container` | Conteneur Mr. Frosty |
+| BRGF-62 | ![parafilm_roll](docs/biorgfine/62-parafilm_roll.png) | `biorgfine_parafilm_roll` | Rouleau de Parafilm |
+| BRGF-63 | ![kimwipes](docs/biorgfine/63-kimwipes.png) | `biorgfine_kimwipes` | Kimwipes |
+| BRGF-64 | ![cerebral_organoid](docs/biorgfine/64-cerebral_organoid.png) | `biorgfine_cerebral_organoid` | Organoïde cérébral |
+| BRGF-65 | ![liver_organoid](docs/biorgfine/65-liver_organoid.png) | `biorgfine_liver_organoid` | Organoïde de foie |
+| BRGF-66 | ![gut_organoid](docs/biorgfine/66-gut_organoid.png) | `biorgfine_gut_organoid` | Organoïde intestinal |
+| BRGF-67 | ![bacteria](docs/biorgfine/67-bacteria.png) | `biorgfine_bacteria` | Bactéries |
+| BRGF-68 | ![cell](docs/biorgfine/68-cell.png) | `biorgfine_cell` | Cellule |
+| BRGF-69 | ![erythrocyte](docs/biorgfine/69-erythrocyte.png) | `biorgfine_erythrocyte` | Érythrocyte |
+| BRGF-70 | ![graduated_cylinder](docs/biorgfine/70-graduated_cylinder.png) | `biorgfine_graduated_cylinder` | Éprouvette graduée |
+| BRGF-71 | ![volumetric_flask](docs/biorgfine/71-volumetric_flask.png) | `biorgfine_volumetric_flask` | Fiole jaugée |
+| BRGF-72 | ![erlenmeyer_flask](docs/biorgfine/72-erlenmeyer_flask.png) | `biorgfine_erlenmeyer_flask` | Fiole Erlenmeyer |
+| BRGF-73 | ![glass_beaker](docs/biorgfine/73-glass_beaker.png) | `biorgfine_glass_beaker` | Bécher en verre |
+| BRGF-74 | ![lab_bottle](docs/biorgfine/74-lab_bottle.png) | `biorgfine_lab_bottle` | Flacon de laboratoire |
+| BRGF-75 | ![nitrile_gloves](docs/biorgfine/75-nitrile_gloves.png) | `biorgfine_nitrile_gloves` | Gants en nitrile |
+| BRGF-76 | ![lab_coat](docs/biorgfine/76-lab_coat.png) | `biorgfine_lab_coat` | Blouse de laboratoire |
+| BRGF-77 | ![safety_goggles](docs/biorgfine/77-safety_goggles.png) | `biorgfine_safety_goggles` | Lunettes de sécurité |
