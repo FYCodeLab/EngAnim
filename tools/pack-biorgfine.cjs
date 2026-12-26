@@ -14,7 +14,14 @@ const ORDER = ['compound_microscope', 'petri_dish', 'micropipette',
                'stripette_5ml', 'stripette_10ml',
                'falcon_15ml', 'falcon_50ml_capped', 'eppendorf_15ml',
                'eppendorf_05ml', 'eppendorf_02ml_closed', 'plastic_pipettes',
-               'pipetboy', 'tip_100ul', 'tip_1000ul', 'dmem_bottle'];
+               'pipetboy', 'tip_100ul', 'tip_1000ul', 'dmem_bottle',
+               'spectrophotometer', 'autoclave', 'analytical_balance',
+               'thermocycler', 'ph_meter', 'orbital_shaker',
+               'hotplate_stirrer', 'fume_hood', 'water_bath',
+               'refractometer', 'refrigerated_centrifuge',
+               'microplate_reader', 'class_ii_hood', 'flask_t25',
+               'flask_t65', 'plate_6_well', 'plate_12_well',
+               'plate_24_well', 'plate_48_well', 'plate_96_well'];
 
 const entries = ORDER.map((name) => {
   const svg = fs.readFileSync(path.join(root, 'assets/biorgfine', `${name}.svg`), 'utf8');

@@ -149,9 +149,9 @@ only in scenes that use it.
 | RGF-44 | ![weather_station](docs/rgfine/44-weather_station.png) | `rgfine_weather_station` | Station météo |
 | RGF-45 | ![thermometer](docs/rgfine/45-thermometer.png) | `rgfine_thermometer` | Thermomètre |
 
-## Category: biorgfine (25)
+## Category: biorgfine (45)
 
-Twenty-five lab items separated from three pictures and traced fine with vtracer
+Forty-five lab items separated from five pictures and traced fine with vtracer
 (3x upscale, colour_precision 7), same treatment as RGfine. Native pack
 in `lib/biorgfine.cjs`: `require('./lib/engine.cjs');
 require('./lib/biorgfine.cjs');` then
@@ -159,7 +159,7 @@ require('./lib/biorgfine.cjs');` then
 only. Example scene: `scenes/biorgfine.cjs`. Sources in
 `assets/biorgfine/`: each item as traced `.svg` plus its original
 cropped `.png` (native resolution, white background removed),
-regenerated with `node tools/pack-biorgfine.cjs`. The pack is 3.5 MB,
+regenerated with `node tools/pack-biorgfine.cjs`. The pack is 7.8 MB,
 so load it only in scenes that use it.
 
 ![biorgfine sheet](docs/biorgfine-sheet.png)
@@ -191,6 +191,26 @@ so load it only in scenes that use it.
 | BRGF-23 | ![tip_100ul](docs/biorgfine/23-tip_100ul.png) | `biorgfine_tip_100ul` | Cône 100 µl |
 | BRGF-24 | ![tip_1000ul](docs/biorgfine/24-tip_1000ul.png) | `biorgfine_tip_1000ul` | Cône 1000 µl |
 | BRGF-25 | ![dmem_bottle](docs/biorgfine/25-dmem_bottle.png) | `biorgfine_dmem_bottle` | Bouteille de DMEM |
+| BRGF-26 | ![spectrophotometer](docs/biorgfine/26-spectrophotometer.png) | `biorgfine_spectrophotometer` | Spectrophotomètre |
+| BRGF-27 | ![autoclave](docs/biorgfine/27-autoclave.png) | `biorgfine_autoclave` | Autoclave |
+| BRGF-28 | ![analytical_balance](docs/biorgfine/28-analytical_balance.png) | `biorgfine_analytical_balance` | Balance analytique |
+| BRGF-29 | ![thermocycler](docs/biorgfine/29-thermocycler.png) | `biorgfine_thermocycler` | Thermocycleur (PCR) |
+| BRGF-30 | ![ph_meter](docs/biorgfine/30-ph_meter.png) | `biorgfine_ph_meter` | pH-mètre |
+| BRGF-31 | ![orbital_shaker](docs/biorgfine/31-orbital_shaker.png) | `biorgfine_orbital_shaker` | Agitateur orbital |
+| BRGF-32 | ![hotplate_stirrer](docs/biorgfine/32-hotplate_stirrer.png) | `biorgfine_hotplate_stirrer` | Plaque chauffante agitatrice |
+| BRGF-33 | ![fume_hood](docs/biorgfine/33-fume_hood.png) | `biorgfine_fume_hood` | Hotte |
+| BRGF-34 | ![water_bath](docs/biorgfine/34-water_bath.png) | `biorgfine_water_bath` | Bain-marie |
+| BRGF-35 | ![refractometer](docs/biorgfine/35-refractometer.png) | `biorgfine_refractometer` | Réfractomètre |
+| BRGF-36 | ![refrigerated_centrifuge](docs/biorgfine/36-refrigerated_centrifuge.png) | `biorgfine_refrigerated_centrifuge` | Centrifugeuse réfrigérée |
+| BRGF-37 | ![microplate_reader](docs/biorgfine/37-microplate_reader.png) | `biorgfine_microplate_reader` | Lecteur de microplaques |
+| BRGF-38 | ![class_ii_hood](docs/biorgfine/38-class_ii_hood.png) | `biorgfine_class_ii_hood` | Hotte classe II |
+| BRGF-39 | ![flask_t25](docs/biorgfine/39-flask_t25.png) | `biorgfine_flask_t25` | Flasque T25 |
+| BRGF-40 | ![flask_t65](docs/biorgfine/40-flask_t65.png) | `biorgfine_flask_t65` | Flasque T65 |
+| BRGF-41 | ![plate_6_well](docs/biorgfine/41-plate_6_well.png) | `biorgfine_plate_6_well` | Plaque 6 puits |
+| BRGF-42 | ![plate_12_well](docs/biorgfine/42-plate_12_well.png) | `biorgfine_plate_12_well` | Plaque 12 puits |
+| BRGF-43 | ![plate_24_well](docs/biorgfine/43-plate_24_well.png) | `biorgfine_plate_24_well` | Plaque 24 puits |
+| BRGF-44 | ![plate_48_well](docs/biorgfine/44-plate_48_well.png) | `biorgfine_plate_48_well` | Plaque 48 puits |
+| BRGF-45 | ![plate_96_well](docs/biorgfine/45-plate_96_well.png) | `biorgfine_plate_96_well` | Plaque 96 puits |
 
 ## Category: original good (7 kept)
 
