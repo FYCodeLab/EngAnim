@@ -68,6 +68,25 @@ Real trial folders, each with its script, MP4 and files, plus a playable demo pa
 | Flamme K1000 | [demo](https://fycodelab.github.io/EngAnim/trials/k1000-flamme/) | [trials/k1000-flamme](trials/k1000-flamme) |
 | K1000 Remotion | [demo](https://fycodelab.github.io/EngAnim/trials/k1000-remotion/) | [trials/k1000-remotion](trials/k1000-remotion) |
 
+## Category: RG style (10)
+
+Traced BD-style components, as opposed to the flat 2D style of the other categories. Native pack in `lib/rg.cjs`: `require('./lib/engine.cjs'); require('./lib/rg.cjs');` then `s.add('rg_led', {...})`. The ESP32-C3 SuperMini (`esp32c3`, `lib/esp32c3.cjs`) belongs to this style too. Example scene: `scenes/rg.cjs`. Sources in `assets/rg/`.
+
+![RG sheet](docs/rg-sheet.png)
+
+| Code | Image | Id | Name |
+|---|---|---|---|
+| RG-01 | ![esp32](docs/rg/01-esp32.png) | `rg_esp32` | ESP32 |
+| RG-02 | ![led](docs/rg/02-led.png) | `rg_led` | LED |
+| RG-03 | ![capacitor](docs/rg/03-capacitor.png) | `rg_capacitor` | Condensateur |
+| RG-04 | ![resistor](docs/rg/04-resistor.png) | `rg_resistor` | Résistance |
+| RG-05 | ![diode](docs/rg/05-diode.png) | `rg_diode` | Diode |
+| RG-06 | ![photoresistor](docs/rg/06-photoresistor.png) | `rg_photoresistor` | Photorésistance |
+| RG-07 | ![npn_transistor](docs/rg/07-npn_transistor.png) | `rg_npn_transistor` | Transistor NPN |
+| RG-08 | ![potentiometer](docs/rg/08-potentiometer.png) | `rg_potentiometer` | Potentiomètre |
+| RG-09 | ![pushbutton](docs/rg/09-pushbutton.png) | `rg_pushbutton` | Bouton poussoir |
+| RG-10 | ![esp32c3](docs/esp32c3.png) | `esp32c3` | ESP32-C3 SuperMini |
+
 ## Category: original good (7 kept)
 
 The original hand-drawn components of the basis engine. These are native code, not
