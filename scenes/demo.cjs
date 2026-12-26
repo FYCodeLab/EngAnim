@@ -63,7 +63,7 @@ module.exports = defineScene(
     s.sparkles(540, 1500, 12.1);
     s.sparkles(280, 560, 12.35);
 
-    if (t < 2) s.bubble("Salut ! Moi,\nc'est l'ESP32 !", 690, 320, { show: 0.9, size: 56, tail: [395, 455] });
+    if (t < 2) s.bubble("Salut ! Moi,\nc'est l'ESP32 !", 690, 320, { show: 0.9, size: 56, tail: [430, 510] });
     s.sfx('BIP !', 800, 290, { show: 2.7, until: 3.6, rotate: -7 });
     s.sfx('CLIC !', 255, 925, { show: 8.5, until: 9.4, rotate: 6, color: '#ffab91', size: 72 });
     s.sfx('SUPER !', 745, 1380, { show: 12.2, rotate: -6, size: 70 });

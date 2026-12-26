@@ -75,6 +75,82 @@
   // ---------- component library ----------
   // Each component draws itself centred on (0,0). `size` is its nominal [w,h],
   // used for shadows and highlight rings. Props are plain data; t is seconds.
+  // Phylactere generator (see lib/bubble.cjs for the standalone version).
+  const PHYLACTERE = { fill:'#FFFFFF', stroke:'#181818', strokeWidth:1.7, cornerRadius:5, roughness:0.8, tailStyle:'lightning', tailPosition:0.75, tailLength:42, tailWidth:12, tailLean:-18, seed:42 };
+  function rng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const f = (n) => Math.round(n * 10) / 10;
+
+  // One edge from (x1,y1) to (x2,y2): 2-3 smooth quadratic segments whose
+  // control points deviate perpendicular by 0.3-1.2 px * roughness (seeded).
+  function edge(rand, x1, y1, x2, y2, roughness) {
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const segs = len > 220 ? 3 : 2;
+    const px = -(y2 - y1) / (len || 1), py = (x2 - x1) / (len || 1);
+    let d = '';
+    for (let i = 1; i <= segs; i++) {
+      const t0 = (i - 0.5) / segs, t1 = i / segs;
+      const dev = (0.3 + rand() * 0.9) * roughness * (rand() < 0.5 ? -1 : 1);
+      const cx = x1 + (x2 - x1) * t0 + px * dev;
+      const cy = y1 + (y2 - y1) * t0 + py * dev;
+      const ex = x1 + (x2 - x1) * t1, ey = y1 + (y2 - y1) * t1;
+      d += ` Q${f(cx)} ${f(cy)} ${f(ex)} ${f(ey)}`;
+    }
+    return d;
+  }
+
+  // Closed outline path for a bubble centred at (cx, cy).
+  // opts: DEFAULTS fields + cx, cy, tailTo:[x,y] (speaker point, optional),
+  // tail:false to omit the tail.
+  function phylacterePath(opts) {
+    const o = Object.assign({}, PHYLACTERE, opts || {});
+    const rand = rng(o.seed);
+    const cx = o.cx || 0, cy = o.cy || 0;
+    const w = o.width, h = o.height, r = o.cornerRadius;
+    const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - h / 2, y1 = cy + h / 2;
+    // Slightly asymmetric corners.
+    const rTL = r * (0.85 + rand() * 0.4), rTR = r * (0.85 + rand() * 0.4);
+    const rBR = r * (0.85 + rand() * 0.4), rBL = r * (0.85 + rand() * 0.4);
+    let d = `M${f(x0 + rTL)} ${f(y0)}`;
+    d += edge(rand, x0 + rTL, y0, x1 - rTR, y0, o.roughness);            // top
+    d += ` Q${f(x1)} ${f(y0)} ${f(x1)} ${f(y0 + rTR)}`;                   // TR corner
+    d += edge(rand, x1, y0 + rTR, x1, y1 - rBR, o.roughness);            // right
+    d += ` Q${f(x1)} ${f(y1)} ${f(x1 - rBR)} ${f(y1)}`;                   // BR corner
+    if (o.tail !== false && o.tailStyle === 'lightning') {
+      // Bottom edge right-to-left, interrupted by the integrated lightning tail.
+      const baseX = o.tailTo
+        ? Math.max(x0 + rBL + o.tailWidth, Math.min(x1 - rBR - o.tailWidth, o.tailTo[0]))
+        : x0 + w * o.tailPosition;
+      const tipX = o.tailTo ? o.tailTo[0] : baseX + o.tailLean;
+      const tipY = o.tailTo ? o.tailTo[1] : y1 + o.tailLength;
+      const tw = o.tailWidth;
+      d += edge(rand, x1 - rBR, y1, baseX + tw / 2, y1, o.roughness);
+      // Asymmetric lightning: long down stroke, small notch, sharp point, return.
+      const midX = baseX + (tipX - baseX) * 0.55 - tw * 0.55;
+      const midY = y1 + (tipY - y1) * 0.45;
+      d += ` L${f(midX)} ${f(midY)}`;
+      d += ` Q${f(midX - 1)} ${f(midY + 3)} ${f(midX + tw * 0.55)} ${f(midY + (tipY - y1) * 0.14)}`;
+      d += ` L${f(tipX)} ${f(tipY)}`;
+      d += ` L${f(baseX + tw * 0.9)} ${f(y1 + (tipY - y1) * 0.42)}`;
+      d += ` Q${f(baseX + tw * 0.4)} ${f(y1 + 2)} ${f(baseX - tw / 2)} ${f(y1)}`;
+      d += edge(rand, baseX - tw / 2, y1, x0 + rBL, y1, o.roughness);
+    } else {
+      d += edge(rand, x1 - rBR, y1, x0 + rBL, y1, o.roughness);          // bottom
+    }
+    d += ` Q${f(x0)} ${f(y1)} ${f(x0)} ${f(y1 - rBL)}`;                   // BL corner
+    d += edge(rand, x0, y1 - rBL, x0, y0 + rTL, o.roughness);            // left
+    d += ` Q${f(x0)} ${f(y0)} ${f(x0 + rTL)} ${f(y0)} Z`;                 // TL corner
+    return d;
+  }
+
+
   const COMPONENTS = {
     // Frank's ESP32 board, extracted once from the three K1000 scenes.
     // props: mood 'talk'|'happy'|'sleep', gaze [x,y], highlight 'chip'|'pins'|'antenna'|'usb'|null, alive (bend+bob)
@@ -468,38 +544,28 @@
             `${lc() ? `stroke="${INK}" stroke-width="4"` : ''} opacity="${opacity}"`));
         },
 
-        // bubble('text\nline2', x, y, {show, size, tail:[x,y]}) — hand-drawn speech bubble
+        // bubble('text / line2', x, y, {show, size, tail:[x,y], seed}) — Franco-Belgian
+        // phylactere: rectangular, thin ink, subtle seeded edge deviations,
+        // integrated lightning tail only when a tail point is given.
         bubble(v, x, y, p = {}) {
           let scale = 1;
           if (p.show !== undefined) { const q = clamp((t - p.show) / 0.4); if (q <= 0) return; scale = Math.max(0.001, EASE.back(q)); }
           const size = p.size || 52;
+          const k = size / 18; // spec defaults are at fontSize 18
           const lines = String(v).split('\n');
-          const w = Math.max(...lines.map((l) => l.length)) * size * 0.44 + 76;
-          const h = lines.length * size * 1.22 + 46;
-          // Squarish bubble, as in the albums: superellipse with a low exponent
-          // gives straight sides and small rounded corners; a slight deterministic
-          // wobble keeps the outline hand-inked rather than plotted.
-          const pts = [];
-          for (let i = 0; i < 40; i++) {
-            const a = (i / 40) * Math.PI * 2;
-            const c = Math.cos(a), sn = Math.sin(a), e = lc() ? 0.16 : 0.62;
-            const wob = 1 + 0.005 * Math.sin(a * 3 + 1.7) + 0.003 * Math.sin(a * 7 + 0.6);
-            pts.push([
-              x + Math.sign(c) * Math.pow(Math.abs(c), e) * (w / 2) * wob,
-              y + Math.sign(sn) * Math.pow(Math.abs(sn), e) * (h / 2) * wob,
-            ]);
-          }
-          const oval = 'M' + pts.map((q) => q.map((n) => n.toFixed(1)).join(' ')).join(' L') + ' Z';
-          let out = '';
-          out += path(oval, '#fffdf5', INK, 3.5);
-          if (p.tail) {
-            const [tx, ty] = p.tail;
-            const bx = x - w * 0.18, by = y + h / 2 - 8;
-            out += path(`M${bx - 20} ${by} L${tx} ${ty} L${bx + 24} ${by - 2} Z`,
-              '#fffdf5', INK, 3.5);
-          }
+          const w = Math.max(...lines.map((l) => l.length)) * size * 0.46 + 30 * k;
+          const h = lines.length * size * 1.3 + 21 * k;
+          const d = phylacterePath({
+            cx: x, cy: y, width: w, height: h,
+            cornerRadius: 5 * k, roughness: 0.8 * k,
+            tailWidth: 12 * k, tailLength: 42 * k, tailLean: -18 * k,
+            seed: p.seed === undefined ? 42 : p.seed,
+            tail: p.tail ? undefined : false,
+            tailTo: p.tail || undefined,
+          });
+          let out = `<path d="${d}" fill="#FFFFFF" stroke="#181818" stroke-width="${(1.7 * k).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"/>`;
           lines.forEach((l, i) => {
-            out += text(x, y + (i - (lines.length - 1) / 2) * size * 1.22 + size * 0.36, l, size, INK, 'middle', 'bold', FONT_DIALOGUE);
+            out += text(x, y + (i - (lines.length - 1) / 2) * size * 1.3 + size * 0.36, l, size, '#181818', 'middle', 'bold', FONT_DIALOGUE);
           });
           parts.push(group(out, `translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})`));
         },
