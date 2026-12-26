@@ -1,0 +1,1133 @@
+[
+  {
+    "id": "esp32",
+    "art": "art_esp32",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 180.81,
+    "height": 260.0,
+    "properties": "see original engine"
+  },
+  {
+    "id": "arduino",
+    "art": "art_arduino",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 203.2,
+    "properties": "see original engine"
+  },
+  {
+    "id": "pico",
+    "art": "art_pico",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 140.51,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "microbit",
+    "art": "art_microbit",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 230.8,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "dip",
+    "art": "art_dip",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 230.45,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "ne555",
+    "art": "art_ne555",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 209.94,
+    "properties": "on"
+  },
+  {
+    "id": "resistor",
+    "art": "art_resistor",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 203.58,
+    "properties": "see original engine"
+  },
+  {
+    "id": "potentiometer",
+    "art": "art_potentiometer",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 198.02,
+    "height": 260.0,
+    "properties": "value"
+  },
+  {
+    "id": "capacitor",
+    "art": "art_capacitor",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 227.31,
+    "properties": "see original engine"
+  },
+  {
+    "id": "ceramiccapacitor",
+    "art": "art_ceramiccapacitor",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 174.94,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "inductor",
+    "art": "art_inductor",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 147.7,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "diode",
+    "art": "art_diode",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 73.05,
+    "properties": "on"
+  },
+  {
+    "id": "zener",
+    "art": "art_zener",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 75.94,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "led",
+    "art": "art_led",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 151.24,
+    "height": 260.0,
+    "properties": "on"
+  },
+  {
+    "id": "rgbled",
+    "art": "art_rgbled",
+    "category": "Boards and electronics",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 237.02,
+    "properties": "on, color, hue"
+  },
+  {
+    "id": "neopixel",
+    "art": "art_neopixel",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 76.4,
+    "properties": "hue"
+  },
+  {
+    "id": "matrix16",
+    "art": "art_matrix16",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 236.89,
+    "properties": "see original engine"
+  },
+  {
+    "id": "sevenseg",
+    "art": "art_sevenseg",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 206.75,
+    "height": 260.0,
+    "properties": "digit, dot"
+  },
+  {
+    "id": "crystal",
+    "art": "art_crystal",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 168.05,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "fuse",
+    "art": "art_fuse",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 81.33,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "transistor",
+    "art": "art_transistor",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 108.52,
+    "height": 260.0,
+    "properties": "see original engine"
+  },
+  {
+    "id": "mosfet",
+    "art": "art_mosfet",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 248.7,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "relay",
+    "art": "art_relay",
+    "category": "Boards and electronics",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 156.24,
+    "properties": "see original engine"
+  },
+  {
+    "id": "optocoupler",
+    "art": "art_optocoupler",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 219.03,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "regulator",
+    "art": "art_regulator",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 163.51,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "motordriver",
+    "art": "art_motordriver",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 191.72,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "opamp",
+    "art": "art_opamp",
+    "category": "Boards and electronics",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 205.83,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "button",
+    "art": "art_button",
+    "category": "Inputs and sensors",
+    "kind": "original native",
+    "width": 229.63,
+    "height": 260.0,
+    "properties": "pressed"
+  },
+  {
+    "id": "toggle",
+    "art": "art_toggle",
+    "category": "Inputs and sensors",
+    "kind": "native functional",
+    "width": 162.9,
+    "height": 260.0,
+    "properties": "on"
+  },
+  {
+    "id": "slide",
+    "art": "art_slide",
+    "category": "Inputs and sensors",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 173.67,
+    "properties": "on"
+  },
+  {
+    "id": "encoder",
+    "art": "art_encoder",
+    "category": "Inputs and sensors",
+    "kind": "native functional",
+    "width": 197.83,
+    "height": 260.0,
+    "properties": "angle (degrees)"
+  },
+  {
+    "id": "joystick",
+    "art": "art_joystick",
+    "category": "Inputs and sensors",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 250.49,
+    "properties": "dx, dy"
+  },
+  {
+    "id": "keypad",
+    "art": "art_keypad",
+    "category": "Inputs and sensors",
+    "kind": "native functional",
+    "width": 250.29,
+    "height": 260.0,
+    "properties": "key"
+  },
+  {
+    "id": "irremote",
+    "art": "art_irremote",
+    "category": "Inputs and sensors",
+    "kind": "traced vector",
+    "width": 234.51,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "hcsr04",
+    "art": "art_hcsr04",
+    "category": "Inputs and sensors",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 170.04,
+    "properties": "ping"
+  },
+  {
+    "id": "dht",
+    "art": "art_dht",
+    "category": "Inputs and sensors",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 236.26,
+    "properties": "see original engine"
+  },
+  {
+    "id": "ldr",
+    "art": "art_ldr",
+    "category": "Inputs and sensors",
+    "kind": "original native",
+    "width": 180.0,
+    "height": 260.0,
+    "properties": "light"
+  },
+  {
+    "id": "pir",
+    "art": "art_pir",
+    "category": "Inputs and sensors",
+    "kind": "original native",
+    "width": 257.06,
+    "height": 260.0,
+    "properties": "detected"
+  },
+  {
+    "id": "irsensor",
+    "art": "art_irsensor",
+    "category": "Inputs and sensors",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 112.83,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "linesensor",
+    "art": "art_linesensor",
+    "category": "Inputs and sensors",
+    "kind": "traced vector",
+    "width": 204.29,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "soilmoisture",
+    "art": "art_soilmoisture",
+    "category": "Inputs and sensors",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 219.92,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "waterlevel",
+    "art": "art_waterlevel",
+    "category": "Inputs and sensors",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 130.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "rainsensor",
+    "art": "art_rainsensor",
+    "category": "Inputs and sensors",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 217.51,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "microphone",
+    "art": "art_microphone",
+    "category": "Inputs and sensors",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 124.48,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "touch",
+    "art": "art_touch",
+    "category": "Inputs and sensors",
+    "kind": "traced vector",
+    "width": 238.65,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "hall",
+    "art": "art_hall",
+    "category": "Inputs and sensors",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 205.02,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "gas",
+    "art": "art_gas",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 197.41,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "flame",
+    "art": "art_flame",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 112.37,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "tilt",
+    "art": "art_tilt",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 146.32,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "vibration",
+    "art": "art_vibration",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 130.57,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "rfid",
+    "art": "art_rfid",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 193.01,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "gps",
+    "art": "art_gps",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 208.5,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "imu",
+    "art": "art_imu",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 178.83,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "compass",
+    "art": "art_compass",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 178.43,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "camera",
+    "art": "art_camera",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 220.93,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "fingerprint",
+    "art": "art_fingerprint",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "servo",
+    "art": "art_servo",
+    "category": "Sensors and actuators",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 189.88,
+    "properties": "angle"
+  },
+  {
+    "id": "dcmotor",
+    "art": "art_dcmotor",
+    "category": "Sensors and actuators",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 148.89,
+    "properties": "speed (turns/sec)"
+  },
+  {
+    "id": "wheelmotor",
+    "art": "art_wheelmotor",
+    "category": "Sensors and actuators",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 184.3,
+    "properties": "speed (rpm), angle"
+  },
+  {
+    "id": "stepper",
+    "art": "art_stepper",
+    "category": "Sensors and actuators",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 168.62,
+    "properties": "angle"
+  },
+  {
+    "id": "buzzer",
+    "art": "art_buzzer",
+    "category": "Sensors and actuators",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 227.5,
+    "properties": "on"
+  },
+  {
+    "id": "speaker",
+    "art": "art_speaker",
+    "category": "Sensors and actuators",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 247.14,
+    "properties": "amplitude, on"
+  },
+  {
+    "id": "vibrationmotor",
+    "art": "art_vibrationmotor",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 157.58,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "solenoid",
+    "art": "art_solenoid",
+    "category": "Sensors and actuators",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 121.48,
+    "properties": "extension (0\u20131)"
+  },
+  {
+    "id": "pump",
+    "art": "art_pump",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 164.67,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "fan",
+    "art": "art_fan",
+    "category": "Sensors and actuators",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 185.38,
+    "properties": "speed (rpm), angle"
+  },
+  {
+    "id": "oled",
+    "art": "art_oled",
+    "category": "Sensors and actuators",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 217.5,
+    "properties": "lines"
+  },
+  {
+    "id": "lcd",
+    "art": "art_lcd",
+    "category": "Sensors and actuators",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 144.08,
+    "properties": "lines, text"
+  },
+  {
+    "id": "tft",
+    "art": "art_tft",
+    "category": "Sensors and actuators",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 181.42,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "battery",
+    "art": "art_battery",
+    "category": "Power and tools",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 98.03,
+    "properties": "see original engine"
+  },
+  {
+    "id": "battery9v",
+    "art": "art_battery9v",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 186.08,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "liion",
+    "art": "art_liion",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 101.11,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "batteryholder",
+    "art": "art_batteryholder",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 169.14,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "usb",
+    "art": "art_usb",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 216.49,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "powerbank",
+    "art": "art_powerbank",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 180.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "solarcell",
+    "art": "art_solarcell",
+    "category": "Power and tools",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 179.07,
+    "properties": "light"
+  },
+  {
+    "id": "benchsupply",
+    "art": "art_benchsupply",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 202.22,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "multimeter",
+    "art": "art_multimeter",
+    "category": "Power and tools",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 240.36,
+    "properties": "value, unit, angle"
+  },
+  {
+    "id": "oscilloscope",
+    "art": "art_oscilloscope",
+    "category": "Power and tools",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 161.38,
+    "properties": "frequency (cycles across screen), amplitude, phase, wave (sine/square)"
+  },
+  {
+    "id": "breadboard",
+    "art": "art_breadboard",
+    "category": "Power and tools",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 152.7,
+    "properties": "see original engine"
+  },
+  {
+    "id": "jumper",
+    "art": "art_jumper",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 187.44,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "crocodile",
+    "art": "art_crocodile",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 197.39,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "screwdriver",
+    "art": "art_screwdriver",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 100.39,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "solderingiron",
+    "art": "art_solderingiron",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 175.02,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "cutters",
+    "art": "art_cutters",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 159.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "laptop",
+    "art": "art_laptop",
+    "category": "Power and tools",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 199.7,
+    "properties": "see original engine"
+  },
+  {
+    "id": "smartphone",
+    "art": "art_smartphone",
+    "category": "Power and tools",
+    "kind": "traced vector",
+    "width": 166.08,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "glove",
+    "art": "art_glove",
+    "category": "Power and tools",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 138.53,
+    "properties": "see original engine"
+  },
+  {
+    "id": "robothand",
+    "art": "art_robothand",
+    "category": "Robots and vehicles",
+    "kind": "original native",
+    "width": 223.89,
+    "height": 260.0,
+    "properties": "see original engine"
+  },
+  {
+    "id": "robotarm",
+    "art": "art_robotarm",
+    "category": "Robots and vehicles",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 217.53,
+    "properties": "angles, grip"
+  },
+  {
+    "id": "linebot",
+    "art": "art_linebot",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 185.31,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "obstaclebot",
+    "art": "art_obstaclebot",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 179.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "robotdog",
+    "art": "art_robotdog",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 186.28,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "humanoid",
+    "art": "art_humanoid",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 210.65,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "gripper",
+    "art": "art_gripper",
+    "category": "Robots and vehicles",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 189.89,
+    "properties": "grip"
+  },
+  {
+    "id": "conveyor",
+    "art": "art_conveyor",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 162.87,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "barrier",
+    "art": "art_barrier",
+    "category": "Robots and vehicles",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 179.55,
+    "properties": "open (0\u20131)"
+  },
+  {
+    "id": "doorlock",
+    "art": "art_doorlock",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 251.03,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "watering",
+    "art": "art_watering",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 198.53,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "weatherstation",
+    "art": "art_weatherstation",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 234.53,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "smartlamp",
+    "art": "art_smartlamp",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 216.32,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "alarm",
+    "art": "art_alarm",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 166.28,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "rccar",
+    "art": "art_rccar",
+    "category": "Robots and vehicles",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 147.12,
+    "properties": "see original engine"
+  },
+  {
+    "id": "rcplane",
+    "art": "art_rcplane",
+    "category": "Robots and vehicles",
+    "kind": "original native",
+    "width": 260.0,
+    "height": 136.48,
+    "properties": "see original engine"
+  },
+  {
+    "id": "drone",
+    "art": "art_drone",
+    "category": "Robots and vehicles",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 160.76,
+    "properties": "speed (rpm), angle"
+  },
+  {
+    "id": "boat",
+    "art": "art_boat",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 194.24,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "train",
+    "art": "art_train",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 161.22,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "rocket",
+    "art": "art_rocket",
+    "category": "Robots and vehicles",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 211.77,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "bulb",
+    "art": "art_bulb",
+    "category": "Concept objects",
+    "kind": "native functional",
+    "width": 229.3,
+    "height": 260.0,
+    "properties": "on"
+  },
+  {
+    "id": "magnet",
+    "art": "art_magnet",
+    "category": "Concept objects",
+    "kind": "traced vector",
+    "width": 208.4,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "electromagnet",
+    "art": "art_electromagnet",
+    "category": "Concept objects",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 252.09,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "bell",
+    "art": "art_bell",
+    "category": "Concept objects",
+    "kind": "traced vector",
+    "width": 249.84,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "trafficlight",
+    "art": "art_trafficlight",
+    "category": "Concept objects",
+    "kind": "native functional",
+    "width": 158.42,
+    "height": 260.0,
+    "properties": "state (red/yellow/green)"
+  },
+  {
+    "id": "house",
+    "art": "art_house",
+    "category": "Concept objects",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 216.23,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "plant",
+    "art": "art_plant",
+    "category": "Concept objects",
+    "kind": "traced vector",
+    "width": 221.52,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "weather",
+    "art": "art_weather",
+    "category": "Concept objects",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 240.71,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "thermometer",
+    "art": "art_thermometer",
+    "category": "Concept objects",
+    "kind": "native functional",
+    "width": 110.11,
+    "height": 260.0,
+    "properties": "value, min, max"
+  },
+  {
+    "id": "watertank",
+    "art": "art_watertank",
+    "category": "Concept objects",
+    "kind": "native functional",
+    "width": 246.72,
+    "height": 260.0,
+    "properties": "level, flow, phase"
+  },
+  {
+    "id": "gears",
+    "art": "art_gears",
+    "category": "Concept objects",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 176.8,
+    "properties": "angle"
+  },
+  {
+    "id": "pulley",
+    "art": "art_pulley",
+    "category": "Concept objects",
+    "kind": "traced vector",
+    "width": 196.91,
+    "height": 260.0,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "lever",
+    "art": "art_lever",
+    "category": "Concept objects",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 168.5,
+    "properties": "angle"
+  },
+  {
+    "id": "spring",
+    "art": "art_spring",
+    "category": "Concept objects",
+    "kind": "native functional",
+    "width": 260.0,
+    "height": 258.96,
+    "properties": "compression"
+  },
+  {
+    "id": "obstacle",
+    "art": "art_obstacle",
+    "category": "Concept objects",
+    "kind": "traced vector",
+    "width": 260.0,
+    "height": 142.28,
+    "properties": "whole-object transforms only"
+  },
+  {
+    "id": "robotcrane",
+    "category": "Robots and vehicles",
+    "kind": "original native",
+    "properties": "see original engine"
+  },
+  {
+    "id": "balancingbot",
+    "category": "Robots and vehicles",
+    "kind": "native functional",
+    "properties": "angle"
+  },
+  {
+    "id": "ball",
+    "category": "Concept objects",
+    "kind": "native functional",
+    "properties": "color"
+  },
+  {
+    "id": "wall",
+    "category": "Concept objects",
+    "kind": "native functional",
+    "properties": "none"
+  }
+]

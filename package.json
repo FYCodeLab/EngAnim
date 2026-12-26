@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "description": "EngAnim: animated electronics components for education videos",
+  "name": "enganim",
+  "private": true,
+  "scripts": {
+    "mp4": "node tools/render.cjs scenes/demo.cjs --mp4",
+    "preview": "node tools/build-preview.cjs scenes/demo.cjs",
+    "render": "remotion render remotion/index.tsx ComponentScene out/demo-remotion.mp4",
+    "stills": "node tools/render.cjs scenes/demo.cjs",
+    "studio": "remotion studio remotion/index.tsx"
+  },
+  "version": "1.0.0"
+}

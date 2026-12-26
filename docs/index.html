@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EngAnim — composants électroniques animés</title>
+<style>
+ body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#161616}
+ header{padding:28px 20px 8px;text-align:center}
+ h1{margin:0;font-size:44px;letter-spacing:1px}
+ .rule{width:340px;max-width:80vw;height:5px;background:#d84315;margin:10px auto}
+ p.sub{text-align:center;opacity:.75;max-width:760px;margin:8px auto;padding:0 16px}
+ .scenes{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:20px}
+ .card{width:min(92vw,380px)}
+ .stage{aspect-ratio:1080/1920;border:3px solid #161616;border-radius:6px;overflow:hidden;background:#fff}
+ .stage svg{width:100%;height:100%;display:block}
+ .card h2{font-size:19px;margin:10px 0 4px}
+ .card p{margin:0;opacity:.75;font-size:14px}
+ code{background:#f1f1f1;padding:1px 5px;border-radius:4px}
+ .tools{text-align:center;padding:10px}
+ input[type=search]{font-size:17px;padding:10px 16px;border:2px solid #161616;border-radius:999px;width:min(92vw,480px)}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:18px;max-width:1300px;margin:auto}
+ .cell{border:2px solid #161616;border-radius:6px;padding:8px;text-align:center;background:#fff}
+ .cell img{width:100%;height:120px;object-fit:contain}
+ .cell b{display:block;margin-top:6px;font-size:14px}
+ .cell span{opacity:.6;font-size:12px}
+ footer{text-align:center;opacity:.65;padding:26px;font-size:14px}
+ a{color:#1565c0}
+</style></head><body>
+<header><h1>ENGANIM</h1><div class="rule"></div>
+<p class="sub">Composants électroniques animés pour vidéos éducatives, style ligne claire.
+Une scène est un petit script déclaratif ; le moteur la dessine en SVG, image par image.
+<a href="https://github.com/FYCodeLab/EngAnim">Code sur GitHub</a> · <a href="catalogue.html">Catalogue complet</a></p></header>
+
+<div class="scenes">
+ <div class="card"><div class="stage" id="stage1"></div><h2>1. Histoire ESP32</h2><p>Bulle, légendes, fils animés : <code>scenes/demo.cjs</code></p></div>
+ <div class="card"><div class="stage" id="stage2"></div><h2>2. Composants en mouvement</h2><p>Ventilateur, bras robot, oscilloscope, drone : <code>scenes/education-demo.cjs</code></p></div>
+ <div class="card"><div class="stage" id="stage3"></div><h2>3. Page d'album</h2><p>12 composants, cases colorées : <code>scenes/showcase.cjs</code></p></div>
+ <div class="card"><div class="stage" id="stage4"></div><h2>4. Artwork tracé</h2><p>Les illustrations <code>art_</code> en scène libre.</p></div>
+</div>
+
+<div class="tools"><input type="search" id="q" placeholder="Chercher un composant… (servo, dht, robot)"></div>
+<div class="grid" id="grid"></div>
+<footer>EngAnim — FYCodeLab. Moteur SVG déterministe : aperçu navigateur, Remotion et rendu MP4 hors ligne partagent le même code de scène.</footer>
+
+<script src="engine.js"></script>
+<script>
+const E = window.Engine;
+const wave=(t,p,ph=0)=>0.5+0.5*Math.sin((t/p+ph)*Math.PI*2);
+const scenes = [
+ E.defineScene({width:1080,height:1920,duration:14,bg:'paper',style:'ligne-claire'},(s,t)=>{
+   const STEPS=[{until:3,caption:"Voici l'ESP32, le cerveau"},{until:6,caption:"Un capteur qui mesure les distances"},{until:9,caption:"On appuie… et ça s'allume !"},{until:11.5,caption:"Et une matrice LED pour afficher"},{until:14,caption:"À vous de jouer !"}];
+   s.background('#ffffff',{floor:false}); s.title("L'électronique, c'est très simple");
+   const step=s.steps(STEPS);
+   s.add('esp32',{x:330,y:760,scale:1.5,enter:0.2,mood:'talk'});
+   if(t<3) s.bubble("Salut ! Moi,\nc'est l'ESP32 !",700,560,{show:0.8,size:56,tail:[470,640]});
+   s.add('hcsr04',{x:760,y:1010,scale:1.15,enter:3.1,ping:wave(t,1.4)});
+   s.add('button',{x:300,y:1250,scale:1.1,enter:6.1,pressed:Math.max(0,Math.sin(t*2.2))**8});
+   s.add('led',{x:720,y:1230,scale:1.25,enter:6.4,on:Math.max(0,Math.sin(t*2.2))**8});
+   s.add('matrix16',{x:540,y:1420,scale:0.95,enter:9.1,pattern:'heart',progress:s.at(9.3,1.6)});
+   s.caption(step.caption,{size:58});
+ }),
+ E.defineScene({width:1080,height:1920,duration:6,bg:'paper',style:'ligne-claire'},(s,t)=>{
+   s.background('#ffffff',{floor:false}); s.title('Components in motion');
+   const items=[['fan',{speed:90}],['servo',{angle:60*Math.sin(t*2)}],['trafficlight',{state:['red','yellow','green'][Math.floor(t)%3]}],['robotarm',{angles:[30*Math.sin(t),50],grip:s.pulse(2)}],['oscilloscope',{frequency:3,wave:'sine'}],['watertank',{level:s.pulse(4),flow:true}],['lcd',{lines:['TEMPERATURE',(20+5*Math.sin(t)).toFixed(1)+' C']}],['drone',{speed:300}],['gears',{angle:t*90}],['barrier',{open:s.pulse(3)}]];
+   items.forEach(([id,p],i)=>{const x=280+(i%2)*520,y=360+Math.floor(i/2)*300;s.add(id,{x,y,scale:.88,shadow:false,...p});s.label(id,{x,y:y+132,size:32});});
+ }),
+ E.defineScene({width:1080,height:1920,duration:6,bg:'paper',style:'ligne-claire'},(s,t)=>{
+   s.background('#ffffff',{floor:false}); s.title('Nouveaux composants');
+   const cols=['#bcc7a8','#d9c49a','#d8b8a6','#b7c4c0','#cbb27f','#aebfae']; let i=0;
+   const cell=(name,label,x,y,scale,props={})=>{s.panel(x,y+6,330,392,{color:cols[i++%cols.length],radius:4});s.add(name,{x,y:y-18,scale,enter:0.15*i,...props});s.label(label,{x,y:y+172,size:40});};
+   cell('capacitor','condensateur',190,428,1.0,{charge:wave(t,3)});
+   cell('transistor','transistor',540,428,1.0,{on:wave(t,1.6)});
+   cell('relay','relais',890,428,1.02,{on:t%2<1?1:0});
+   cell('servo','servomoteur',190,848,1.0,{angle:-55+110*wave(t,3.2)});
+   cell('potentiometer','potentiometre',540,848,0.98,{value:wave(t,4)});
+   cell('buzzer','buzzer',890,848,1.0,{on:wave(t,1.2)});
+   cell('oled','ecran oled',190,1268,1.02,{});
+   cell('dht','capteur dht11',540,1268,0.98,{});
+   cell('rccar','voiture rc',890,1268,0.92,{speed:0.45+0.55*wave(t,2.6)});
+   cell('rcplane','avion rc',190,1688,0.88,{speed:0.8,idle:'bob'});
+   cell('robothand','main robot',540,1688,0.92,{grip:wave(t,3.6)});
+   cell('robotcrane','grue robot',890,1700,0.8,{lift:wave(t,4.4)});
+ }),
+ E.defineScene({width:1080,height:1920,duration:8,bg:'paper',style:'ligne-claire'},(s,t)=>{
+   s.background('#ffffff',{floor:false}); s.title('Artwork tracé');
+   const ids=['art_arduino','art_hcsr04','art_servo','art_dht','art_rccar','art_rcplane','art_robothand','art_drone','art_oscilloscope','art_multimeter','art_robotarm','art_trafficlight'];
+   ids.forEach((id,i)=>{const x=190+(i%3)*350,y=430+Math.floor(i/3)*420;s.add(id,{x,y,scale:1.05,enter:0.25*i,idle:i%2?'bob':'wiggle'});s.label(id.replace('art_',''),{x,y:y+168,size:34});});
+ }),
+];
+const stages=[1,2,3,4].map(i=>document.getElementById('stage'+i));
+const durations=[14,6,6,8]; const t0=performance.now();
+function frame(now){const t=(now-t0)/1000;scenes.forEach((sc,i)=>{stages[i].innerHTML=sc.scene(t%durations[i]);});requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+
+const items = [{"n": 1, "id": "alarm", "img": "images/001-alarm.png"}, {"n": 2, "id": "arduino", "img": "images/002-arduino.png"}, {"n": 3, "id": "barrier", "img": "images/003-barrier.png"}, {"n": 4, "id": "battery", "img": "images/004-battery.png"}, {"n": 5, "id": "battery9v", "img": "images/005-battery9v.png"}, {"n": 6, "id": "batteryholder", "img": "images/006-batteryholder.png"}, {"n": 7, "id": "bell", "img": "images/007-bell.png"}, {"n": 8, "id": "benchsupply", "img": "images/008-benchsupply.png"}, {"n": 9, "id": "boat", "img": "images/009-boat.png"}, {"n": 10, "id": "breadboard", "img": "images/010-breadboard.png"}, {"n": 11, "id": "bulb", "img": "images/011-bulb.png"}, {"n": 12, "id": "button", "img": "images/012-button.png"}, {"n": 13, "id": "buzzer", "img": "images/013-buzzer.png"}, {"n": 14, "id": "camera", "img": "images/014-camera.png"}, {"n": 15, "id": "capacitor", "img": "images/015-capacitor.png"}, {"n": 16, "id": "ceramiccapacitor", "img": "images/016-ceramiccapacitor.png"}, {"n": 17, "id": "compass", "img": "images/017-compass.png"}, {"n": 18, "id": "conveyor", "img": "images/018-conveyor.png"}, {"n": 19, "id": "crocodile", "img": "images/019-crocodile.png"}, {"n": 20, "id": "crystal", "img": "images/020-crystal.png"}, {"n": 21, "id": "cutters", "img": "images/021-cutters.png"}, {"n": 22, "id": "dcmotor", "img": "images/022-dcmotor.png"}, {"n": 23, "id": "dht", "img": "images/023-dht.png"}, {"n": 24, "id": "diode", "img": "images/024-diode.png"}, {"n": 25, "id": "dip", "img": "images/025-dip.png"}, {"n": 26, "id": "doorlock", "img": "images/026-doorlock.png"}, {"n": 27, "id": "drone", "img": "images/027-drone.png"}, {"n": 28, "id": "electromagnet", "img": "images/028-electromagnet.png"}, {"n": 29, "id": "encoder", "img": "images/029-encoder.png"}, {"n": 30, "id": "esp32", "img": "images/030-esp32.png"}, {"n": 31, "id": "fan", "img": "images/031-fan.png"}, {"n": 32, "id": "fingerprint", "img": "images/032-fingerprint.png"}, {"n": 33, "id": "flame", "img": "images/033-flame.png"}, {"n": 34, "id": "fuse", "img": "images/034-fuse.png"}, {"n": 35, "id": "gas", "img": "images/035-gas.png"}, {"n": 36, "id": "gears", "img": "images/036-gears.png"}, {"n": 37, "id": "glove", "img": "images/037-glove.png"}, {"n": 38, "id": "gps", "img": "images/038-gps.png"}, {"n": 39, "id": "gripper", "img": "images/039-gripper.png"}, {"n": 40, "id": "hall", "img": "images/040-hall.png"}, {"n": 41, "id": "hcsr04", "img": "images/041-hcsr04.png"}, {"n": 42, "id": "house", "img": "images/042-house.png"}, {"n": 43, "id": "humanoid", "img": "images/043-humanoid.png"}, {"n": 44, "id": "imu", "img": "images/044-imu.png"}, {"n": 45, "id": "inductor", "img": "images/045-inductor.png"}, {"n": 46, "id": "irremote", "img": "images/046-irremote.png"}, {"n": 47, "id": "irsensor", "img": "images/047-irsensor.png"}, {"n": 48, "id": "joystick", "img": "images/048-joystick.png"}, {"n": 49, "id": "jumper", "img": "images/049-jumper.png"}, {"n": 50, "id": "keypad", "img": "images/050-keypad.png"}, {"n": 51, "id": "laptop", "img": "images/051-laptop.png"}, {"n": 52, "id": "lcd", "img": "images/052-lcd.png"}, {"n": 53, "id": "ldr", "img": "images/053-ldr.png"}, {"n": 54, "id": "led", "img": "images/054-led.png"}, {"n": 55, "id": "lever", "img": "images/055-lever.png"}, {"n": 56, "id": "liion", "img": "images/056-liion.png"}, {"n": 57, "id": "linebot", "img": "images/057-linebot.png"}, {"n": 58, "id": "linesensor", "img": "images/058-linesensor.png"}, {"n": 59, "id": "magnet", "img": "images/059-magnet.png"}, {"n": 60, "id": "matrix16", "img": "images/060-matrix16.png"}, {"n": 61, "id": "microbit", "img": "images/061-microbit.png"}, {"n": 62, "id": "microphone", "img": "images/062-microphone.png"}, {"n": 63, "id": "mosfet", "img": "images/063-mosfet.png"}, {"n": 64, "id": "motordriver", "img": "images/064-motordriver.png"}, {"n": 65, "id": "multimeter", "img": "images/065-multimeter.png"}, {"n": 66, "id": "ne555", "img": "images/066-ne555.png"}, {"n": 67, "id": "neopixel", "img": "images/067-neopixel.png"}, {"n": 68, "id": "obstacle", "img": "images/068-obstacle.png"}, {"n": 69, "id": "obstaclebot", "img": "images/069-obstaclebot.png"}, {"n": 70, "id": "oled", "img": "images/070-oled.png"}, {"n": 71, "id": "opamp", "img": "images/071-opamp.png"}, {"n": 72, "id": "optocoupler", "img": "images/072-optocoupler.png"}, {"n": 73, "id": "oscilloscope", "img": "images/073-oscilloscope.png"}, {"n": 74, "id": "pico", "img": "images/074-pico.png"}, {"n": 75, "id": "pir", "img": "images/075-pir.png"}, {"n": 76, "id": "plant", "img": "images/076-plant.png"}, {"n": 77, "id": "potentiometer", "img": "images/077-potentiometer.png"}, {"n": 78, "id": "powerbank", "img": "images/078-powerbank.png"}, {"n": 79, "id": "pulley", "img": "images/079-pulley.png"}, {"n": 80, "id": "pump", "img": "images/080-pump.png"}, {"n": 81, "id": "rainsensor", "img": "images/081-rainsensor.png"}, {"n": 82, "id": "rccar", "img": "images/082-rccar.png"}, {"n": 83, "id": "rcplane", "img": "images/083-rcplane.png"}, {"n": 84, "id": "regulator", "img": "images/084-regulator.png"}, {"n": 85, "id": "relay", "img": "images/085-relay.png"}, {"n": 86, "id": "resistor", "img": "images/086-resistor.png"}, {"n": 87, "id": "rfid", "img": "images/087-rfid.png"}, {"n": 88, "id": "rgbled", "img": "images/088-rgbled.png"}, {"n": 89, "id": "robotarm", "img": "images/089-robotarm.png"}, {"n": 90, "id": "robotdog", "img": "images/090-robotdog.png"}, {"n": 91, "id": "robothand", "img": "images/091-robothand.png"}, {"n": 92, "id": "rocket", "img": "images/092-rocket.png"}, {"n": 93, "id": "screwdriver", "img": "images/093-screwdriver.png"}, {"n": 94, "id": "servo", "img": "images/094-servo.png"}, {"n": 95, "id": "sevenseg", "img": "images/095-sevenseg.png"}, {"n": 96, "id": "slide", "img": "images/096-slide.png"}, {"n": 97, "id": "smartlamp", "img": "images/097-smartlamp.png"}, {"n": 98, "id": "smartphone", "img": "images/098-smartphone.png"}, {"n": 99, "id": "soilmoisture", "img": "images/099-soilmoisture.png"}, {"n": 100, "id": "solarcell", "img": "images/100-solarcell.png"}, {"n": 101, "id": "solderingiron", "img": "images/101-solderingiron.png"}, {"n": 102, "id": "solenoid", "img": "images/102-solenoid.png"}, {"n": 103, "id": "speaker", "img": "images/103-speaker.png"}, {"n": 104, "id": "spring", "img": "images/104-spring.png"}, {"n": 105, "id": "stepper", "img": "images/105-stepper.png"}, {"n": 106, "id": "tft", "img": "images/106-tft.png"}, {"n": 107, "id": "thermometer", "img": "images/107-thermometer.png"}, {"n": 108, "id": "tilt", "img": "images/108-tilt.png"}, {"n": 109, "id": "toggle", "img": "images/109-toggle.png"}, {"n": 110, "id": "touch", "img": "images/110-touch.png"}, {"n": 111, "id": "trafficlight", "img": "images/111-trafficlight.png"}, {"n": 112, "id": "train", "img": "images/112-train.png"}, {"n": 113, "id": "transistor", "img": "images/113-transistor.png"}, {"n": 114, "id": "usb", "img": "images/114-usb.png"}, {"n": 115, "id": "vibration", "img": "images/115-vibration.png"}, {"n": 116, "id": "vibrationmotor", "img": "images/116-vibrationmotor.png"}, {"n": 117, "id": "watering", "img": "images/117-watering.png"}, {"n": 118, "id": "waterlevel", "img": "images/118-waterlevel.png"}, {"n": 119, "id": "watertank", "img": "images/119-watertank.png"}, {"n": 120, "id": "weather", "img": "images/120-weather.png"}, {"n": 121, "id": "weatherstation", "img": "images/121-weatherstation.png"}, {"n": 122, "id": "wheelmotor", "img": "images/122-wheelmotor.png"}, {"n": 123, "id": "zener", "img": "images/123-zener.png"}];
+const grid=document.getElementById('grid');
+function render(q=''){grid.innerHTML=items.filter(it=>it.id.includes(q.toLowerCase())).map(it=>
+ `<div class="cell"><img loading="lazy" src="${it.img}" alt="${it.id}"><b>${it.n}. ${it.id}</b><span>s.add('${it.id}') · art_${it.id}</span></div>`).join('');}
+render();
+document.getElementById('q').addEventListener('input',e=>render(e.target.value));
+</script></body></html>
