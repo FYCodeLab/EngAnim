@@ -15,7 +15,7 @@ export default async (req) => {
   if (req.method === 'OPTIONS') return new Response('', { headers });
   if (req.headers.get('x-review-key') !== KEY)
     return new Response(JSON.stringify({ error: 'bad key' }), { status: 403, headers });
-  const store = getStore('enganim-review');
+  const store = getStore({ name: 'enganim-review', consistency: 'strong' });
   const current = (await store.get('state', { type: 'json' })) || { data: {}, idx: 0 };
   if (req.method === 'GET')
     return new Response(JSON.stringify(current), { headers });
