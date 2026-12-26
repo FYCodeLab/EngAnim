@@ -1,45 +1,75 @@
 # EngAnim
 
-Animated electronics components for education videos. A scene is a small declarative script; the engine draws it as SVG, frame by frame, deterministically. The same scene runs in the browser preview, in Remotion, and in the offline MP4 renderer.
+Animated electronics components for education videos, in ligne claire / Herge album style.
 
-**Live examples and catalogue: https://fycodelab.github.io/EngAnim/**
+**Live examples: https://fycodelab.github.io/EngAnim/**
 
-![EngAnim art sheet](docs/images/001-alarm.png)
+## The basis: the original engine
 
-## Quick start
+EngAnim is built on the original Component Engine (`lib/engine.cjs`, 53 KB, no dependencies):
+a scene is a small declarative script, and the engine draws it as SVG, frame by frame,
+deterministically. The same scene runs in the browser preview, in Remotion, and in the
+offline MP4 renderer. It contains 23 hand-drawn native components (esp32, arduino, hcsr04,
+led, resistor, button, breadboard, laptop, battery, glove, matrix16, capacitor, transistor,
+relay, servo, potentiometer, buzzer, oled, dht, rccar, rcplane, robothand, robotcrane),
+album furniture (title, labels, squarish speech bubble, caption strip, panels, SFX bursts,
+animated wires), and two styles: `ligne-claire` (default) and `classic`.
+
+### Example: the ESP32
+
+`scenes/esp32.cjs` is the reference example: a 14-second vertical story. The ESP32 talks,
+an ultrasonic sensor pings, a button is pressed, current flows through the wires, the LED
+lights, and a 16x16 LED matrix draws a heart.
+
+<img src="docs/esp32-example.png" width="360">
 
 ```bash
-node tools/build-preview.cjs scenes/education-demo.cjs   # single-file preview.html, scrub + play
-node tools/render.cjs scenes/education-demo.cjs --mp4    # offline MP4 (needs ffmpeg with SVG support)
-npm install && npm run studio                            # Remotion studio
+node tools/build-preview.cjs scenes/esp32.cjs   # single-file preview.html, scrub + play
+node tools/render.cjs scenes/esp32.cjs --mp4    # offline MP4 (needs ffmpeg with SVG support)
+npm install && npm run studio                   # Remotion studio
 ```
 
-## Write a scene
+A scene is one `s.add(...)` line per component, timing in seconds:
 
 ```js
 const { defineScene } = require('../lib/engine.cjs');
 
 module.exports = defineScene(
-  { width: 1080, height: 1920, duration: 8, bg: 'paper', style: 'ligne-claire' },
+  { width: 1080, height: 1920, duration: 14, bg: 'paper', style: 'ligne-claire' },
   (s, t) => {
-    s.background('#ffffff', { floor: false });
-    s.title('Le servomoteur');
-    s.add('art_servo', { x: 540, y: 700, scale: 1.6, enter: 0.2, idle: 'bob' });
-    s.add('servo', { x: 540, y: 1300, scale: 1.2, angle: 60 * Math.sin(t * 2) });
-    s.caption('Il tourne exactement ou on lui dit.');
+    const STEPS = [
+      { until: 2,  caption: "Voici l'ESP32, le cerveau", bg: '#ffffff' },
+      { until: 4,  caption: 'Un capteur qui mesure les distances', bg: '#ffffff' },
+      // ...
+    ];
+    const step = s.steps(STEPS);
+    s.background(STEPS);
+    s.title("L'electronique, c'est tres simple", { show: 0.1 });
+    s.add('esp32', { x: 280, y: 560, scale: 1.3, enter: 0.3, idle: 'bob', mood: 'talk' });
+    s.label('ESP32', { x: 280, y: 800, show: 0.7, size: 48 });
+    if (t < 2) s.bubble("Salut ! Moi,\nc'est l'ESP32 !", 690, 320, { show: 0.9, tail: [375, 490] });
+    s.caption(step.caption, { size: 58 });
   },
 );
 ```
 
-Every component takes `x, y, scale, rotate, opacity, enter, enterStyle, exit, idle, shadow, highlight, move`. Native components add their own props (`angle`, `speed`, `grip`, `lines`, `on`, `value`...). Traced artwork (`art_` ids) supports whole-object transforms only.
+Other original-engine scenes: `scenes/showcase.cjs` (12 components as an album page),
+`scenes/catalogue.cjs` (labelled catalogue), `scenes/demo.cjs` (same as the ESP32 example).
 
-## Examples
+## Extension: the education library
 
-- Live, in the browser: https://fycodelab.github.io/EngAnim/ (animated scenes + searchable catalogue)
-- `scenes/demo.cjs` — ESP32 story, speech bubble, captions
-- `scenes/showcase.cjs` — 12 components as an album page
-- `scenes/education-demo.cjs` — fan, servo, traffic light, robot arm, oscilloscope, drone...
-- `scenes/catalogue.cjs` — labelled catalogue page
+On top of the original engine sits an extension (`lib/education.cjs`, same API):
+123 traced illustrations (`art_<id>`, whole-object transforms only, sources in
+`assets/png` and `assets/svg`) plus about 30 extra native functional components
+(fan, robotarm, drone, oscilloscope, lcd, trafficlight, watertank, gears, barrier,
+multimeter, thermometer, spring, lever...). Use it by requiring the extension instead:
+
+```js
+const { defineScene } = require('../lib/education.cjs');
+```
+
+Examples: `scenes/education-demo.cjs`, `scenes/extension.cjs`, and the live
+[catalogue](https://fycodelab.github.io/EngAnim/catalogue.html).
 
 ## Components (123 numbered)
 

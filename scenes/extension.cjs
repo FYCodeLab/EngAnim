@@ -1,4 +1,4 @@
-const { defineScene } = require('../lib/engine.cjs');
+const { defineScene } = require('../lib/education.cjs');
 module.exports = defineScene({width:1080,height:1920,duration:8,bg:'paper',style:'ligne-claire'},(s,t)=>{
   s.background('#ffffff',{floor:false}); s.title('Dix nouveaux composants',{y:115});
   const wave=(period)=>s.pulse(period);
