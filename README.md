@@ -91,6 +91,36 @@ robot hand grip, crane lift, LED matrix patterns...). Use them with
 | OG-22 | <img src="docs/original/22-robothand.png" width="90"> | `robothand` | original good |
 | OG-23 | <img src="docs/original/23-robotcrane.png" width="90"> | `robotcrane` | original good |
 
+## Category: editorial (12)
+
+Twelve native SVG illustrations (transparent background, viewBox 0 0 240 420),
+registered into the basis engine as `ed_*` components by `lib/editorial.cjs`.
+Whole-object transforms only (enter, idle, move, exit); source files in
+`assets/editorial/`, example scene `scenes/editorial.cjs`.
+Illustrative geometry; consult datasheets for exact pinouts.
+
+```js
+const { defineScene } = require('../lib/editorial.cjs');
+// s.add('ed_resistor', { x: 280, y: 700, scale: 1.1, enter: 0.2, idle: 'bob' })
+```
+
+![Editorial sheet](docs/editorial-sheet.png)
+
+| # | Image | id | Title |
+|---|---|---|---|
+| ED-01 | <img src="docs/editorial/01-resistor.png" width="60"> | `ed_resistor` | Axial 1 kΩ resistor |
+| ED-02 | <img src="docs/editorial/02-led.png" width="60"> | `ed_led` | Red through-hole LED |
+| ED-03 | <img src="docs/editorial/03-inductor.png" width="60"> | `ed_inductor` | Inductor |
+| ED-04 | <img src="docs/editorial/04-rgb-led.png" width="60"> | `ed_rgb_led` | RGB LED |
+| ED-05 | <img src="docs/editorial/05-zener-diode.png" width="60"> | `ed_zener_diode` | Zener diode |
+| ED-06 | <img src="docs/editorial/06-photoresistor.png" width="60"> | `ed_photoresistor` | Photoresistor |
+| ED-07 | <img src="docs/editorial/07-crystal.png" width="60"> | `ed_crystal` | Quartz crystal |
+| ED-08 | <img src="docs/editorial/08-ne555.png" width="60"> | `ed_ne555` | NE555 timer |
+| ED-09 | <img src="docs/editorial/09-dc-motor.png" width="60"> | `ed_dc_motor` | DC motor |
+| ED-10 | <img src="docs/editorial/10-npn-transistor.png" width="60"> | `ed_npn_transistor` | NPN transistor |
+| ED-11 | <img src="docs/editorial/11-mosfet.png" width="60"> | `ed_mosfet` | MOSFET |
+| ED-12 | <img src="docs/editorial/12-relay.png" width="60"> | `ed_relay` | Relay |
+
 ## Extension: the education library
 
 On top of the original engine sits an extension (`lib/education.cjs`, same API):

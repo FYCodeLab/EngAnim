@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="420" viewBox="0 0 240 420" role="img" aria-labelledby="title desc">
+<title id="title">Axial 1 kΩ resistor</title><desc id="desc">Brown, black, red and gold bands indicate 1000 ohms, plus or minus 5 percent.</desc>
+<defs><clipPath id="body-clip"><path d="M120 111 C93 111 83 126 83 147 Q83 158 89 170 V250 Q83 262 83 273 C83 295 98 309 120 309 C142 309 157 295 157 273 Q157 262 151 250 V170 Q157 158 157 147 C157 126 147 111 120 111 Z"/></clipPath></defs>
+<g stroke="#171717" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<rect id="upper-lead" x="114" y="25" width="12" height="100" rx="5" fill="#d5d7d6"/><rect id="lower-lead" x="114" y="296" width="12" height="99" rx="5" fill="#d5d7d6"/>
+<path id="body" d="M120 111 C93 111 83 126 83 147 Q83 158 89 170 V250 Q83 262 83 273 C83 295 98 309 120 309 C142 309 157 295 157 273 Q157 262 151 250 V170 Q157 158 157 147 C157 126 147 111 120 111 Z" fill="#f3d7a4" stroke="none"/>
+<g clip-path="url(#body-clip)" stroke="none"><path d="M139 111 H160 V310 H139 Q151 282 143 250 V170 Q151 142 139 111" fill="#e9c58f"/><path id="band-1" d="M78 151 Q120 147 162 151 V166 Q120 162 78 166 Z" fill="#86451e"/><path id="band-2" d="M78 185 H162 V200 H78 Z" fill="#242321"/><path id="band-3" d="M78 220 H162 V235 H78 Z" fill="#e33129"/><path id="band-4" d="M78 266 Q120 270 162 266 V280 Q120 284 78 280 Z" fill="#c79a39"/></g>
+<path d="M120 111 C93 111 83 126 83 147 Q83 158 89 170 V250 Q83 262 83 273 C83 295 98 309 120 309 C142 309 157 295 157 273 Q157 262 151 250 V170 Q157 158 157 147 C157 126 147 111 120 111 Z" fill="none"/>
+</g></svg>
