@@ -149,9 +149,9 @@ only in scenes that use it.
 | RGF-44 | ![weather_station](docs/rgfine/44-weather_station.png) | `rgfine_weather_station` | Station météo |
 | RGF-45 | ![thermometer](docs/rgfine/45-thermometer.png) | `rgfine_thermometer` | Thermomètre |
 
-## Category: biorgfine (45)
+## Category: biorgfine (50)
 
-Forty-five lab items separated from five pictures and traced fine with vtracer
+Fifty lab items separated from six pictures and traced fine with vtracer
 (3x upscale, colour_precision 7), same treatment as RGfine. Native pack
 in `lib/biorgfine.cjs`: `require('./lib/engine.cjs');
 require('./lib/biorgfine.cjs');` then
@@ -159,7 +159,7 @@ require('./lib/biorgfine.cjs');` then
 only. Example scene: `scenes/biorgfine.cjs`. Sources in
 `assets/biorgfine/`: each item as traced `.svg` plus its original
 cropped `.png` (native resolution, white background removed),
-regenerated with `node tools/pack-biorgfine.cjs`. The pack is 7.8 MB,
+regenerated with `node tools/pack-biorgfine.cjs`. The pack is 9.2 MB,
 so load it only in scenes that use it.
 
 ![biorgfine sheet](docs/biorgfine-sheet.png)
@@ -211,6 +211,11 @@ so load it only in scenes that use it.
 | BRGF-43 | ![plate_24_well](docs/biorgfine/43-plate_24_well.png) | `biorgfine_plate_24_well` | Plaque 24 puits |
 | BRGF-44 | ![plate_48_well](docs/biorgfine/44-plate_48_well.png) | `biorgfine_plate_48_well` | Plaque 48 puits |
 | BRGF-45 | ![plate_96_well](docs/biorgfine/45-plate_96_well.png) | `biorgfine_plate_96_well` | Plaque 96 puits |
+| BRGF-46 | ![inverted_microscope](docs/biorgfine/46-inverted_microscope.png) | `biorgfine_inverted_microscope` | Microscope inversé |
+| BRGF-47 | ![regular_microscope](docs/biorgfine/47-regular_microscope.png) | `biorgfine_regular_microscope` | Microscope droit |
+| BRGF-48 | ![confocal_microscope](docs/biorgfine/48-confocal_microscope.png) | `biorgfine_confocal_microscope` | Microscope confocal |
+| BRGF-49 | ![electron_microscope](docs/biorgfine/49-electron_microscope.png) | `biorgfine_electron_microscope` | Microscope électronique |
+| BRGF-50 | ![zoe_biorad_microscope](docs/biorgfine/50-zoe_biorad_microscope.png) | `biorgfine_zoe_biorad_microscope` | Microscope ZOE Bio-Rad |
 
 ## Category: original good (7 kept)
 

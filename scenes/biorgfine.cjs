@@ -1,4 +1,4 @@
-// biorgfine example: the forty-five fine-traced lab items on an album page.
+// biorgfine example: the fifty fine-traced lab items on an album page.
 const E = require('../lib/engine.cjs'); require('../lib/biorgfine.cjs');
 const items = [
   ['biorgfine_compound_microscope', 'MICROSCOPE'], ['biorgfine_petri_dish', 'BOITE DE PETRI'], ['biorgfine_micropipette', 'MICROPIPETTE'],
@@ -16,15 +16,17 @@ const items = [
   ['biorgfine_microplate_reader', 'LECTEUR'], ['biorgfine_class_ii_hood', 'HOTTE II'], ['biorgfine_flask_t25', 'FLASQUE T25'],
   ['biorgfine_flask_t65', 'FLASQUE T65'], ['biorgfine_plate_6_well', 'PLAQUE 6'], ['biorgfine_plate_12_well', 'PLAQUE 12'],
   ['biorgfine_plate_24_well', 'PLAQUE 24'], ['biorgfine_plate_48_well', 'PLAQUE 48'], ['biorgfine_plate_96_well', 'PLAQUE 96'],
+  ['biorgfine_inverted_microscope', 'INVERSE'], ['biorgfine_regular_microscope', 'MICROSCOPE'], ['biorgfine_confocal_microscope', 'CONFOCAL'],
+  ['biorgfine_electron_microscope', 'ELECTRON'], ['biorgfine_zoe_biorad_microscope', 'ZOE BIO-RAD'],
 ];
 module.exports = E.defineScene({ width: 1080, height: 1920, duration: 6, style: 'ligne-claire' }, (s, t) => {
   s.background('#ffffff', { floor: false }); s.title('Style biorgfine', { y: 100, size: 80 });
   const cols = ['#e8f6f3', '#fdeef4', '#eef4fd', '#fff6e0'];
   items.forEach(([id, label], i) => {
-    const x = 118 + (i % 5) * 211, y = 285 + Math.floor(i / 5) * 165;
-    s.panel(x, y, 200, 155, { color: cols[i % 4] });
-    s.add(id, { x, y: y - 12, scale: 0.43, enter: 0.05 + i * 0.02, idle: 'bob', shadow: false });
-    s.label(label, { x, y: y + 62, size: 19 });
+    const x = 118 + (i % 5) * 211, y = 275 + Math.floor(i / 5) * 150;
+    s.panel(x, y, 200, 140, { color: cols[i % 4] });
+    s.add(id, { x, y: y - 10, scale: 0.38, enter: 0.05 + i * 0.02, idle: 'bob', shadow: false });
+    s.label(label, { x, y: y + 56, size: 18 });
   });
   s.caption('Le labo style biorgfine', { size: 52 });
 });
