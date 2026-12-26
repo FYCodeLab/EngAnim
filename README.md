@@ -87,16 +87,16 @@ Traced BD-style components, as opposed to the flat 2D style of the other categor
 | RG-09 | ![pushbutton](docs/rg/09-pushbutton.png) | `rg_pushbutton` | Bouton poussoir |
 | RG-10 | ![esp32c3](docs/esp32c3.png) | `esp32c3` | ESP32-C3 SuperMini |
 
-## Category: RGfine (30)
+## Category: RGfine (45)
 
-Thirty components separated from three pictures and traced fine with vtracer
+Forty-five components separated from four pictures and traced fine with vtracer
 (3x upscale, colour_precision 7), so ink outlines, shading and shadow
 hatching survive. Native pack in `lib/rgfine.cjs`:
 `require('./lib/engine.cjs'); require('./lib/rgfine.cjs');` then
 `s.add('rgfine_matrix16', {...})`. Whole-object transforms only.
 Example scene: `scenes/rgfine.cjs`. Sources in `assets/rgfine/`: each component as traced `.svg` plus its original cropped `.png` (native resolution, white background removed),
 regenerated with `node tools/pack-rgfine.cjs`. The pack is heavy
-(4.4 MB, the 16x16 matrix alone is 877 KB of LED dots), so load it
+(6.4 MB, the 16x16 matrix alone is 877 KB of LED dots), so load it
 only in scenes that use it.
 
 ![RGfine sheet](docs/rgfine-sheet.png)
@@ -133,6 +133,21 @@ only in scenes that use it.
 | RGF-28 | ![wire_cutters](docs/rgfine/28-wire_cutters.png) | `rgfine_wire_cutters` | Pince coupante |
 | RGF-29 | ![multimeter](docs/rgfine/29-multimeter.png) | `rgfine_multimeter` | Multimètre |
 | RGF-30 | ![oscilloscope](docs/rgfine/30-oscilloscope.png) | `rgfine_oscilloscope` | Oscilloscope |
+| RGF-31 | ![hc_sr04](docs/rgfine/31-hc_sr04.png) | `rgfine_hc_sr04` | Capteur ultrason HC-SR04 |
+| RGF-32 | ![dht_sensor](docs/rgfine/32-dht_sensor.png) | `rgfine_dht_sensor` | Capteur DHT |
+| RGF-33 | ![flame_sensor](docs/rgfine/33-flame_sensor.png) | `rgfine_flame_sensor` | Capteur de flamme |
+| RGF-34 | ![gas_sensor](docs/rgfine/34-gas_sensor.png) | `rgfine_gas_sensor` | Capteur de gaz |
+| RGF-35 | ![fingerprint_sensor](docs/rgfine/35-fingerprint_sensor.png) | `rgfine_fingerprint_sensor` | Capteur d'empreinte |
+| RGF-36 | ![ir_sensor](docs/rgfine/36-ir_sensor.png) | `rgfine_ir_sensor` | Capteur infrarouge |
+| RGF-37 | ![ldr_module](docs/rgfine/37-ldr_module.png) | `rgfine_ldr_module` | Module LDR |
+| RGF-38 | ![rain_sensor](docs/rgfine/38-rain_sensor.png) | `rgfine_rain_sensor` | Capteur de pluie |
+| RGF-39 | ![soil_moisture](docs/rgfine/39-soil_moisture.png) | `rgfine_soil_moisture` | Humidité du sol |
+| RGF-40 | ![compass](docs/rgfine/40-compass.png) | `rgfine_compass` | Boussole |
+| RGF-41 | ![microphone](docs/rgfine/41-microphone.png) | `rgfine_microphone` | Microphone |
+| RGF-42 | ![camera](docs/rgfine/42-camera.png) | `rgfine_camera` | Caméra |
+| RGF-43 | ![weather_sensor](docs/rgfine/43-weather_sensor.png) | `rgfine_weather_sensor` | Capteur météo |
+| RGF-44 | ![weather_station](docs/rgfine/44-weather_station.png) | `rgfine_weather_station` | Station météo |
+| RGF-45 | ![thermometer](docs/rgfine/45-thermometer.png) | `rgfine_thermometer` | Thermomètre |
 
 ## Category: original good (7 kept)
 

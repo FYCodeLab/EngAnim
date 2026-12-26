@@ -15,7 +15,11 @@ const ORDER = ['matrix16', 'resistor', 'capacitor_electrolytic',
                'battery_1v5', 'battery_9v', 'battery_holder', 'battery_liion',
                'bench_power_supply', 'breadboard', 'jumper_wires',
                'crocodile_clips', 'soldering_iron', 'wire_cutters',
-               'multimeter', 'oscilloscope'];
+               'multimeter', 'oscilloscope',
+               'hc_sr04', 'dht_sensor', 'flame_sensor', 'gas_sensor',
+               'fingerprint_sensor', 'ir_sensor', 'ldr_module', 'rain_sensor',
+               'soil_moisture', 'compass', 'microphone', 'camera',
+               'weather_sensor', 'weather_station', 'thermometer'];
 
 const entries = ORDER.map((name) => {
   const svg = fs.readFileSync(path.join(root, 'assets/rgfine', `${name}.svg`), 'utf8');
