@@ -9,9 +9,7 @@ Animated electronics components for education videos, in ligne claire / Herge al
 EngAnim is built on the original Component Engine (`lib/engine.cjs`, 53 KB, no dependencies):
 a scene is a small declarative script, and the engine draws it as SVG, frame by frame,
 deterministically. The same scene runs in the browser preview, in Remotion, and in the
-offline MP4 renderer. It contains 23 hand-drawn native components (esp32, arduino, hcsr04,
-led, resistor, button, breadboard, laptop, battery, glove, matrix16, capacitor, transistor,
-relay, servo, potentiometer, buzzer, oled, dht, rccar, rcplane, robothand, robotcrane),
+offline MP4 renderer. It contains 7 hand-drawn native components kept after review (esp32, matrix16, hcsr04, battery, glove, oled, robotcrane),
 album furniture (title, labels, squarish speech bubble, caption strip, panels, SFX bursts,
 animated wires), and two styles: `ligne-claire` (default) and `classic`.
 
@@ -53,10 +51,11 @@ module.exports = defineScene(
 );
 ```
 
-Other original-engine scenes: `scenes/showcase.cjs` (12 components as an album page),
-`scenes/catalogue.cjs` (labelled catalogue), `scenes/demo.cjs` (same as the ESP32 example).
+Other original-engine scenes: `scenes/catalogue.cjs` (the 7 original-good components),
+`scenes/demo.cjs` (same as the ESP32 example). The ESP32 example also uses the editorial
+resistor and LED (`lib/editorial.cjs`).
 
-## Category: original good (23)
+## Category: original good (7 kept)
 
 The original hand-drawn components of the basis engine. These are native code, not
 traced artwork: every part animates internally (ESP32 mood and gaze, servo horn,
@@ -69,31 +68,15 @@ robot hand grip, crane lift, LED matrix patterns...). Use them with
 |---|---|---|---|
 | OG-01 | <img src="docs/original/01-esp32.png" width="90"> | `esp32` | original good |
 | OG-02 | <img src="docs/original/02-matrix16.png" width="90"> | `matrix16` | original good |
-| OG-03 | <img src="docs/original/03-led.png" width="90"> | `led` | original good |
-| OG-04 | <img src="docs/original/04-resistor.png" width="90"> | `resistor` | original good |
-| OG-05 | <img src="docs/original/05-button.png" width="90"> | `button` | original good |
 | OG-06 | <img src="docs/original/06-hcsr04.png" width="90"> | `hcsr04` | original good |
-| OG-07 | <img src="docs/original/07-arduino.png" width="90"> | `arduino` | original good |
-| OG-08 | <img src="docs/original/08-breadboard.png" width="90"> | `breadboard` | original good |
-| OG-09 | <img src="docs/original/09-laptop.png" width="90"> | `laptop` | original good |
 | OG-10 | <img src="docs/original/10-battery.png" width="90"> | `battery` | original good |
 | OG-11 | <img src="docs/original/11-glove.png" width="90"> | `glove` | original good |
-| OG-12 | <img src="docs/original/12-capacitor.png" width="90"> | `capacitor` | original good |
-| OG-13 | <img src="docs/original/13-transistor.png" width="90"> | `transistor` | original good |
-| OG-14 | <img src="docs/original/14-relay.png" width="90"> | `relay` | original good |
-| OG-15 | <img src="docs/original/15-servo.png" width="90"> | `servo` | original good |
-| OG-16 | <img src="docs/original/16-potentiometer.png" width="90"> | `potentiometer` | original good |
-| OG-17 | <img src="docs/original/17-buzzer.png" width="90"> | `buzzer` | original good |
 | OG-18 | <img src="docs/original/18-oled.png" width="90"> | `oled` | original good |
-| OG-19 | <img src="docs/original/19-dht.png" width="90"> | `dht` | original good |
-| OG-20 | <img src="docs/original/20-rccar.png" width="90"> | `rccar` | original good |
-| OG-21 | <img src="docs/original/21-rcplane.png" width="90"> | `rcplane` | original good |
-| OG-22 | <img src="docs/original/22-robothand.png" width="90"> | `robothand` | original good |
 | OG-23 | <img src="docs/original/23-robotcrane.png" width="90"> | `robotcrane` | original good |
 
-## Category: editorial (12)
+## Category: editorial (8 kept)
 
-Twelve native SVG illustrations (transparent background, viewBox 0 0 240 420),
+Eight native SVG illustrations (transparent background, viewBox 0 0 240 420),
 registered into the basis engine as `ed_*` components by `lib/editorial.cjs`.
 Whole-object transforms only (enter, idle, move, exit); source files in
 `assets/editorial/`, example scene `scenes/editorial.cjs`.
@@ -110,24 +93,19 @@ const { defineScene } = require('../lib/editorial.cjs');
 |---|---|---|---|
 | ED-01 | <img src="docs/editorial/01-resistor.png" width="60"> | `ed_resistor` | Axial 1 kΩ resistor |
 | ED-02 | <img src="docs/editorial/02-led.png" width="60"> | `ed_led` | Red through-hole LED |
-| ED-03 | <img src="docs/editorial/03-inductor.png" width="60"> | `ed_inductor` | Inductor |
 | ED-04 | <img src="docs/editorial/04-rgb-led.png" width="60"> | `ed_rgb_led` | RGB LED |
 | ED-05 | <img src="docs/editorial/05-zener-diode.png" width="60"> | `ed_zener_diode` | Zener diode |
 | ED-06 | <img src="docs/editorial/06-photoresistor.png" width="60"> | `ed_photoresistor` | Photoresistor |
-| ED-07 | <img src="docs/editorial/07-crystal.png" width="60"> | `ed_crystal` | Quartz crystal |
 | ED-08 | <img src="docs/editorial/08-ne555.png" width="60"> | `ed_ne555` | NE555 timer |
-| ED-09 | <img src="docs/editorial/09-dc-motor.png" width="60"> | `ed_dc_motor` | DC motor |
-| ED-10 | <img src="docs/editorial/10-npn-transistor.png" width="60"> | `ed_npn_transistor` | NPN transistor |
 | ED-11 | <img src="docs/editorial/11-mosfet.png" width="60"> | `ed_mosfet` | MOSFET |
 | ED-12 | <img src="docs/editorial/12-relay.png" width="60"> | `ed_relay` | Relay |
 
 ## Extension: the education library
 
 On top of the original engine sits an extension (`lib/education.cjs`, same API):
-123 traced illustrations (`art_<id>`, whole-object transforms only, sources in
-`assets/png` and `assets/svg`) plus about 30 extra native functional components
-(fan, robotarm, drone, oscilloscope, lcd, trafficlight, watertank, gears, barrier,
-multimeter, thermometer, spring, lever...). Use it by requiring the extension instead:
+76 traced illustrations kept after review (`art_<id>`, whole-object transforms only, sources in
+`assets/png` and `assets/svg`) plus extra native functional components
+(fan, robotarm, drone, oscilloscope, lcd, multimeter, thermometer...). Use it by requiring the extension instead:
 
 ```js
 const { defineScene } = require('../lib/education.cjs');
@@ -136,7 +114,7 @@ const { defineScene } = require('../lib/education.cjs');
 Examples: `scenes/education-demo.cjs`, `scenes/extension.cjs`, and the live
 [catalogue](https://fycodelab.github.io/EngAnim/catalogue.html).
 
-## Components (123 numbered)
+## Components (76 kept)
 
 Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 
@@ -241,29 +219,19 @@ Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 | 97 | <img src="docs/images/097-smartlamp.png" width="90"> | `smartlamp` | Robots and vehicles | traced vector |
 | 98 | <img src="docs/images/098-smartphone.png" width="90"> | `smartphone` | Power and tools | traced vector |
 | 99 | <img src="docs/images/099-soilmoisture.png" width="90"> | `soilmoisture` | Inputs and sensors | traced vector |
-| 100 | <img src="docs/images/100-solarcell.png" width="90"> | `solarcell` | Power and tools | original native |
 | 101 | <img src="docs/images/101-solderingiron.png" width="90"> | `solderingiron` | Power and tools | traced vector |
-| 102 | <img src="docs/images/102-solenoid.png" width="90"> | `solenoid` | Sensors and actuators | native functional |
 | 103 | <img src="docs/images/103-speaker.png" width="90"> | `speaker` | Sensors and actuators | native functional |
-| 104 | <img src="docs/images/104-spring.png" width="90"> | `spring` | Concept objects | native functional |
 | 105 | <img src="docs/images/105-stepper.png" width="90"> | `stepper` | Sensors and actuators | original native |
 | 106 | <img src="docs/images/106-tft.png" width="90"> | `tft` | Sensors and actuators | traced vector |
 | 107 | <img src="docs/images/107-thermometer.png" width="90"> | `thermometer` | Concept objects | native functional |
-| 108 | <img src="docs/images/108-tilt.png" width="90"> | `tilt` | Sensors and actuators | traced vector |
 | 109 | <img src="docs/images/109-toggle.png" width="90"> | `toggle` | Inputs and sensors | native functional |
 | 110 | <img src="docs/images/110-touch.png" width="90"> | `touch` | Inputs and sensors | traced vector |
-| 111 | <img src="docs/images/111-trafficlight.png" width="90"> | `trafficlight` | Concept objects | native functional |
 | 112 | <img src="docs/images/112-train.png" width="90"> | `train` | Robots and vehicles | traced vector |
-| 113 | <img src="docs/images/113-transistor.png" width="90"> | `transistor` | Boards and electronics | original native |
 | 114 | <img src="docs/images/114-usb.png" width="90"> | `usb` | Power and tools | traced vector |
-| 115 | <img src="docs/images/115-vibration.png" width="90"> | `vibration` | Sensors and actuators | traced vector |
 | 116 | <img src="docs/images/116-vibrationmotor.png" width="90"> | `vibrationmotor` | Sensors and actuators | traced vector |
 | 117 | <img src="docs/images/117-watering.png" width="90"> | `watering` | Robots and vehicles | traced vector |
-| 118 | <img src="docs/images/118-waterlevel.png" width="90"> | `waterlevel` | Inputs and sensors | traced vector |
-| 119 | <img src="docs/images/119-watertank.png" width="90"> | `watertank` | Concept objects | native functional |
 | 120 | <img src="docs/images/120-weather.png" width="90"> | `weather` | Concept objects | traced vector |
 | 121 | <img src="docs/images/121-weatherstation.png" width="90"> | `weatherstation` | Robots and vehicles | traced vector |
-| 122 | <img src="docs/images/122-wheelmotor.png" width="90"> | `wheelmotor` | Sensors and actuators | native functional |
 | 123 | <img src="docs/images/123-zener.png" width="90"> | `zener` | Boards and electronics | traced vector |
 
 ## Notes

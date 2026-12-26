@@ -1,6 +1,6 @@
 // Demo scene — this is the whole authoring surface.
 // One component = one s.add(...) line. Timing = enter / show / steps, in seconds.
-const { defineScene } = require('../lib/engine.cjs');
+const { defineScene } = require('../lib/editorial.cjs');
 
 module.exports = defineScene(
   { width: 1080, height: 1920, duration: 14, bg: 'paper', style: 'ligne-claire' },
@@ -39,13 +39,15 @@ module.exports = defineScene(
     const pressed = s.at(8.5, 0.25) - s.at(9.3, 0.35);
     const ledOn = s.at(8.8, 0.3);
 
-    s.add('button', { x: 250, y: 1080, scale: 1.05, enter: 6.1, pressed, highlight: step.i === 3 });
+    s.panel(250, 1080, 150, 150, { color: '#263238', radius: 18, show: 6.1 });
+    s.disc(250, 1080, 52 - 10 * pressed, { color: '#e53935', show: 6.1 });
     s.label('Bouton', { x: 250, y: 1225, show: 6.5, size: 44 });
 
-    s.add('resistor', { x: 580, y: 1080, scale: 1.15, enter: 4.6, enterStyle: 'left' });
-    s.label('330 Ω', { x: 580, y: 1225, show: 5.0, size: 44 });
+    s.add('ed_resistor', { x: 580, y: 1080, scale: 0.62, rotate: 90, enter: 4.6, enterStyle: 'left', shadow: false });
+    s.label('1 kΩ', { x: 580, y: 1225, show: 5.0, size: 44 });
 
-    s.add('led', { x: 910, y: 1070, scale: 1.5, enter: 4.1, on: ledOn, highlight: step.i === 4 });
+    if (ledOn > 0) s.disc(910, 1000, 72 * ledOn, { color: '#fff9c4' });
+    s.add('ed_led', { x: 910, y: 1070, scale: 0.62, enter: 4.1, shadow: false });
     s.label('LED', { x: 910, y: 1225, show: 4.5, size: 44 });
 
     // Wires appear in step 4, current flows once the button is pressed
