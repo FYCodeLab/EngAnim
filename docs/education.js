@@ -756,7 +756,7 @@
 <path d="M168 180 V222 M186 180 V222 M204 180 V222" fill="none" stroke-width="7"/></g></g>` };
 
   COMPONENTS['art_button'] = { size: [260, 260], draw: () => `<g transform="translate(-130 -130)"><g stroke="#171717" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M62 178 V228 M198 178 V228 M88 196 V240 M172 196 V240" fill="none" stroke-width="9"/>
+<path d="M62 138 V228 M198 138 V228 M88 168 V240 M172 168 V240" fill="none" stroke-width="9"/>
 <path d="M45 105 L130 70 L215 105 L215 165 L130 200 L45 165 Z" fill="#263238"/>
 <path d="M45 105 L130 140 L215 105 L130 70 Z" fill="#455a64"/>
 <ellipse cx="130" cy="105" rx="52" ry="24" fill="#b71c1c"/>
@@ -776,10 +776,10 @@
 <path d="M55 218 V248 M85 218 V248 M115 218 V248 M145 218 V248" fill="none" stroke-width="8"/>
 <rect x="28" y="22" width="144" height="200" rx="14" fill="#263238"/>
 <g fill="#e53935" stroke="none">
-<path d="M58 48 L142 48 L132 64 L68 64 Z"/><path d="M142 54 L142 112 L126 102 L126 68 Z"/>
-<path d="M142 124 L142 182 L126 168 L126 134 Z"/><path d="M58 188 L142 188 L132 172 L68 172 Z"/>
-<path d="M58 124 L74 134 L74 168 L58 182 Z"/><path d="M58 54 L74 68 L74 102 L58 112 Z"/>
-<path d="M62 118 L138 118 L128 130 L72 130 Z"/></g></g></g>` };
+<path d="M54 46 L146 46 L134 64 L66 64 Z"/><path d="M146 50 L146 116 L126 104 L126 66 Z"/>
+<path d="M146 120 L146 186 L126 170 L126 132 Z"/><path d="M54 190 L146 190 L134 172 L66 172 Z"/>
+<path d="M54 120 L74 132 L74 170 L54 186 Z"/><path d="M54 50 L74 66 L74 104 L54 116 Z"/>
+<path d="M56 116 L144 116 L132 130 L68 130 Z"/></g></g></g>` };
 
   return { defineScene, COMPONENTS, at, track, pulse, blink, clamp, mix, EASE };
 });
