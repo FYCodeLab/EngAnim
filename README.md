@@ -74,6 +74,27 @@ robot hand grip, crane lift, LED matrix patterns...). Use them with
 | OG-18 | <img src="docs/original/18-oled.png" width="90"> | `oled` | original good |
 | OG-23 | <img src="docs/original/23-robotcrane.png" width="90"> | `robotcrane` | original good |
 
+## Category: bio (12)
+
+Biology components in ligne claire, native code in `lib/bio.cjs`. Load after the basis engine: `require('./lib/engine.cjs'); require('./lib/bio.cjs');` then `s.add('bio_eppendorf', {...})`. Example scene: `scenes/bio.cjs`.
+
+![Bio sheet](docs/bio-sheet.png)
+
+| Code | Image | Id | Name |
+|---|---|---|---|
+| BIO-01 | ![eppendorf](docs/bio/01-eppendorf.png) | `bio_eppendorf` | Eppendorf |
+| BIO-02 | ![falcon](docs/bio/02-falcon.png) | `bio_falcon` | Falcon |
+| BIO-03 | ![cell](docs/bio/03-cell.png) | `bio_cell` | Cellule |
+| BIO-04 | ![dna](docs/bio/04-dna.png) | `bio_dna` | ADN |
+| BIO-05 | ![flowcytometer](docs/bio/05-flowcytometer.png) | `bio_flowcytometer` | Cytomètre |
+| BIO-06 | ![pipette](docs/bio/06-pipette.png) | `bio_pipette` | Pipette |
+| BIO-07 | ![petri](docs/bio/07-petri.png) | `bio_petri` | Boîte de Petri |
+| BIO-08 | ![microscope](docs/bio/08-microscope.png) | `bio_microscope` | Microscope |
+| BIO-09 | ![flask](docs/bio/09-flask.png) | `bio_flask` | Erlenmeyer |
+| BIO-10 | ![centrifuge](docs/bio/10-centrifuge.png) | `bio_centrifuge` | Centrifugeuse |
+| BIO-11 | ![bacteria](docs/bio/11-bacteria.png) | `bio_bacteria` | Bactérie |
+| BIO-12 | ![antibody](docs/bio/12-antibody.png) | `bio_antibody` | Anticorps |
+
 ## Category: editorial (8 kept)
 
 Eight native SVG illustrations (transparent background, viewBox 0 0 240 420),
