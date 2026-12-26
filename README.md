@@ -55,6 +55,14 @@ Other original-engine scenes: `scenes/catalogue.cjs` (the 7 original-good compon
 `scenes/demo.cjs` (same as the ESP32 example). The ESP32 example also uses the editorial
 resistor and LED (`lib/editorial.cjs`).
 
+## Trials
+
+Real trial folders, each with its script, MP4 and files, plus a playable demo page.
+
+| Trial | Demo | Files |
+|---|---|---|
+| K1000 assemblage V4 | [demo](https://fycodelab.github.io/EngAnim/trials/k1000-v4/) | [trials/k1000-v4](trials/k1000-v4) |
+
 ## Category: original good (7 kept)
 
 The original hand-drawn components of the basis engine. These are native code, not

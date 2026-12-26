@@ -1,0 +1,1 @@
+La vidéo MP4 est la version finale V4. Le fichier TSX est le projet source initial Remotion, et non le code exact ayant généré la V4. Les scripts Python et de compositing de la V4 ne sont pas disponibles.
