@@ -67,6 +67,7 @@ Real trial folders, each with its script, MP4 and files, plus a playable demo pa
 | LED intégrée | [demo](https://fycodelab.github.io/EngAnim/trials/led-integree/) | [trials/led-integree](trials/led-integree) |
 | Flamme K1000 | [demo](https://fycodelab.github.io/EngAnim/trials/k1000-flamme/) | [trials/k1000-flamme](trials/k1000-flamme) |
 | K1000 Remotion | [demo](https://fycodelab.github.io/EngAnim/trials/k1000-remotion/) | [trials/k1000-remotion](trials/k1000-remotion) |
+| Capteur DHT11 style RGfine | [demo](https://fycodelab.github.io/EngAnim/trials/temp-sensor-rgfine/) | [scenes/temp-sensor-rgfine.cjs](scenes/temp-sensor-rgfine.cjs) |
 
 ## Category: RG style (10)
 
