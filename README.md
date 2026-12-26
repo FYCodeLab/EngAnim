@@ -236,7 +236,7 @@ Use the id in `s.add(id, {...})`, or `art_<id>` for the traced artwork version.
 
 ## Notes
 
-- Style: ligne claire / Herge album page (ink outlines, flat colours, white page, coloured panels). Text printed inside components uses a regular sans font; display lettering falls back to system fonts (no font files are distributed in this repo).
+- Style: ligne claire / Herge album page (ink outlines, flat colours, white page, coloured panels). Text printed inside components uses a regular sans font; dialogue/captions use Kalam and titles/labels use Bangers, both SIL Open Font License 1.1, distributed in lib/fonts/ and docs/fonts/ with their licences.
 
 - Artwork: generated icon sheets, traced to SVG paths (`assets/svg`), with transparent PNG crops (`assets/png`). Some traces have rough edges or minor cropping; not wiring-grade.
 
