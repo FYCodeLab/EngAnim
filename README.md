@@ -65,6 +65,8 @@ Real trial folders, each with its script, MP4 and files, plus a playable demo pa
 | Branchement K1000 V2 | [demo](https://fycodelab.github.io/EngAnim/trials/k1000-branchement-v2/) | [trials/k1000-branchement-v2](trials/k1000-branchement-v2) |
 | DHT11 K1000 | [demo](https://fycodelab.github.io/EngAnim/trials/k1000-dht11/) | [trials/k1000-dht11](trials/k1000-dht11) |
 | LED intégrée | [demo](https://fycodelab.github.io/EngAnim/trials/led-integree/) | [trials/led-integree](trials/led-integree) |
+| Flamme K1000 | [demo](https://fycodelab.github.io/EngAnim/trials/k1000-flamme/) | [trials/k1000-flamme](trials/k1000-flamme) |
+| K1000 Remotion | [demo](https://fycodelab.github.io/EngAnim/trials/k1000-remotion/) | [trials/k1000-remotion](trials/k1000-remotion) |
 
 ## Category: original good (7 kept)
 
