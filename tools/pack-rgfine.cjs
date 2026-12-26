@@ -11,7 +11,11 @@ const ORDER = ['matrix16', 'resistor', 'capacitor_electrolytic',
                'transistor', 'integrated_circuit', 'potentiometer',
                'led', 'ceramic_capacitor', 'zener_diode', 'mosfet',
                'ne555', 'voltage_regulator', 'dip_switch', 'rotary_encoder',
-               'toggle_switch', 'slide_switch', 'joystick', 'keypad'];
+               'toggle_switch', 'slide_switch', 'joystick', 'keypad',
+               'battery_1v5', 'battery_9v', 'battery_holder', 'battery_liion',
+               'bench_power_supply', 'breadboard', 'jumper_wires',
+               'crocodile_clips', 'soldering_iron', 'wire_cutters',
+               'multimeter', 'oscilloscope'];
 
 const entries = ORDER.map((name) => {
   const svg = fs.readFileSync(path.join(root, 'assets/rgfine', `${name}.svg`), 'utf8');

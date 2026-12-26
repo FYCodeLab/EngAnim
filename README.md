@@ -87,16 +87,16 @@ Traced BD-style components, as opposed to the flat 2D style of the other categor
 | RG-09 | ![pushbutton](docs/rg/09-pushbutton.png) | `rg_pushbutton` | Bouton poussoir |
 | RG-10 | ![esp32c3](docs/esp32c3.png) | `esp32c3` | ESP32-C3 SuperMini |
 
-## Category: RGfine (18)
+## Category: RGfine (30)
 
-Eighteen components separated from two pictures and traced fine with vtracer
+Thirty components separated from three pictures and traced fine with vtracer
 (3x upscale, colour_precision 7), so ink outlines, shading and shadow
 hatching survive. Native pack in `lib/rgfine.cjs`:
 `require('./lib/engine.cjs'); require('./lib/rgfine.cjs');` then
 `s.add('rgfine_matrix16', {...})`. Whole-object transforms only.
 Example scene: `scenes/rgfine.cjs`. Sources in `assets/rgfine/`,
 regenerated with `node tools/pack-rgfine.cjs`. The pack is heavy
-(2.7 MB, the 16x16 matrix alone is 877 KB of LED dots), so load it
+(4.4 MB, the 16x16 matrix alone is 877 KB of LED dots), so load it
 only in scenes that use it.
 
 ![RGfine sheet](docs/rgfine-sheet.png)
@@ -121,6 +121,18 @@ only in scenes that use it.
 | RGF-16 | ![slide_switch](docs/rgfine/16-slide_switch.png) | `rgfine_slide_switch` | Interrupteur à glissière |
 | RGF-17 | ![joystick](docs/rgfine/17-joystick.png) | `rgfine_joystick` | Joystick |
 | RGF-18 | ![keypad](docs/rgfine/18-keypad.png) | `rgfine_keypad` | Clavier matriciel |
+| RGF-19 | ![battery_1v5](docs/rgfine/19-battery_1v5.png) | `rgfine_battery_1v5` | Pile 1,5 V |
+| RGF-20 | ![battery_9v](docs/rgfine/20-battery_9v.png) | `rgfine_battery_9v` | Pile 9 V |
+| RGF-21 | ![battery_holder](docs/rgfine/21-battery_holder.png) | `rgfine_battery_holder` | Porte-piles |
+| RGF-22 | ![battery_liion](docs/rgfine/22-battery_liion.png) | `rgfine_battery_liion` | Batterie Li-ion |
+| RGF-23 | ![bench_power_supply](docs/rgfine/23-bench_power_supply.png) | `rgfine_bench_power_supply` | Alimentation de laboratoire |
+| RGF-24 | ![breadboard](docs/rgfine/24-breadboard.png) | `rgfine_breadboard` | Plaque d'essai |
+| RGF-25 | ![jumper_wires](docs/rgfine/25-jumper_wires.png) | `rgfine_jumper_wires` | Fils jumper |
+| RGF-26 | ![crocodile_clips](docs/rgfine/26-crocodile_clips.png) | `rgfine_crocodile_clips` | Pinces crocodile |
+| RGF-27 | ![soldering_iron](docs/rgfine/27-soldering_iron.png) | `rgfine_soldering_iron` | Fer à souder |
+| RGF-28 | ![wire_cutters](docs/rgfine/28-wire_cutters.png) | `rgfine_wire_cutters` | Pince coupante |
+| RGF-29 | ![multimeter](docs/rgfine/29-multimeter.png) | `rgfine_multimeter` | Multimètre |
+| RGF-30 | ![oscilloscope](docs/rgfine/30-oscilloscope.png) | `rgfine_oscilloscope` | Oscilloscope |
 
 ## Category: original good (7 kept)
 
