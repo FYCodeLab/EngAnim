@@ -87,6 +87,29 @@ Traced BD-style components, as opposed to the flat 2D style of the other categor
 | RG-09 | ![pushbutton](docs/rg/09-pushbutton.png) | `rg_pushbutton` | Bouton poussoir |
 | RG-10 | ![esp32c3](docs/esp32c3.png) | `esp32c3` | ESP32-C3 SuperMini |
 
+## Category: RGfine (6)
+
+Six components separated from one picture and traced fine with vtracer
+(3x upscale, colour_precision 7), so ink outlines, shading and shadow
+hatching survive. Native pack in `lib/rgfine.cjs`:
+`require('./lib/engine.cjs'); require('./lib/rgfine.cjs');` then
+`s.add('rgfine_matrix16', {...})`. Whole-object transforms only.
+Example scene: `scenes/rgfine.cjs`. Sources in `assets/rgfine/`,
+regenerated with `node tools/pack-rgfine.cjs`. The pack is heavy
+(1.6 MB, the 16x16 matrix alone is 877 KB of LED dots), so load it
+only in scenes that use it.
+
+![RGfine sheet](docs/rgfine-sheet.png)
+
+| Code | Image | Id | Name |
+|---|---|---|---|
+| RGF-01 | ![matrix16](docs/rgfine/01-matrix16.png) | `rgfine_matrix16` | Matrice LED 16x16 |
+| RGF-02 | ![resistor](docs/rgfine/02-resistor.png) | `rgfine_resistor` | Résistance |
+| RGF-03 | ![capacitor_electrolytic](docs/rgfine/03-capacitor_electrolytic.png) | `rgfine_capacitor_electrolytic` | Condensateur électrolytique |
+| RGF-04 | ![transistor](docs/rgfine/04-transistor.png) | `rgfine_transistor` | Transistor |
+| RGF-05 | ![integrated_circuit](docs/rgfine/05-integrated_circuit.png) | `rgfine_integrated_circuit` | Circuit intégré |
+| RGF-06 | ![potentiometer](docs/rgfine/06-potentiometer.png) | `rgfine_potentiometer` | Potentiomètre |
+
 ## Category: original good (7 kept)
 
 The original hand-drawn components of the basis engine. These are native code, not
