@@ -1,1 +1,2 @@
-/* System fonts are used; add your own licensed fonts if desired. */
+@font-face { font-family: 'Kalam'; src: url('../lib/fonts/Kalam-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Bangers'; src: url('../lib/fonts/Bangers-Regular.ttf') format('truetype'); }
