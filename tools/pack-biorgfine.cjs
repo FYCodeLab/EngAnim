@@ -24,7 +24,10 @@ const ORDER = ['compound_microscope', 'petri_dish', 'micropipette',
                'plate_24_well', 'plate_48_well', 'plate_96_well',
                'inverted_microscope', 'regular_microscope',
                'confocal_microscope', 'electron_microscope',
-               'zoe_biorad_microscope'];
+               'zoe_biorad_microscope', 'malassez_chamber',
+               'microscope_slide', 'cover_slip',
+               'micropipette_yellow_tip', 'freezing_tube',
+               'freezer_minus80', 'fridge_freezer'];
 
 const entries = ORDER.map((name) => {
   const svg = fs.readFileSync(path.join(root, 'assets/biorgfine', `${name}.svg`), 'utf8');

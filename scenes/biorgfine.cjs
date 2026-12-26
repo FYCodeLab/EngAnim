@@ -1,4 +1,4 @@
-// biorgfine example: the fifty fine-traced lab items on an album page.
+// biorgfine example: the fifty-seven fine-traced lab items on an album page.
 const E = require('../lib/engine.cjs'); require('../lib/biorgfine.cjs');
 const items = [
   ['biorgfine_compound_microscope', 'MICROSCOPE'], ['biorgfine_petri_dish', 'BOITE DE PETRI'], ['biorgfine_micropipette', 'MICROPIPETTE'],
@@ -17,16 +17,18 @@ const items = [
   ['biorgfine_flask_t65', 'FLASQUE T65'], ['biorgfine_plate_6_well', 'PLAQUE 6'], ['biorgfine_plate_12_well', 'PLAQUE 12'],
   ['biorgfine_plate_24_well', 'PLAQUE 24'], ['biorgfine_plate_48_well', 'PLAQUE 48'], ['biorgfine_plate_96_well', 'PLAQUE 96'],
   ['biorgfine_inverted_microscope', 'INVERSE'], ['biorgfine_regular_microscope', 'MICROSCOPE'], ['biorgfine_confocal_microscope', 'CONFOCAL'],
-  ['biorgfine_electron_microscope', 'ELECTRON'], ['biorgfine_zoe_biorad_microscope', 'ZOE BIO-RAD'],
+  ['biorgfine_electron_microscope', 'ELECTRON'], ['biorgfine_zoe_biorad_microscope', 'ZOE BIO-RAD'], ['biorgfine_malassez_chamber', 'MALASSEZ'],
+  ['biorgfine_microscope_slide', 'LAME'], ['biorgfine_cover_slip', 'LAMELLE'], ['biorgfine_micropipette_yellow_tip', 'MICROPIPETTE'],
+  ['biorgfine_freezing_tube', 'TUBE CONGEL.'], ['biorgfine_freezer_minus80', '-80C'], ['biorgfine_fridge_freezer', 'FRIGO'],
 ];
 module.exports = E.defineScene({ width: 1080, height: 1920, duration: 6, style: 'ligne-claire' }, (s, t) => {
   s.background('#ffffff', { floor: false }); s.title('Style biorgfine', { y: 100, size: 80 });
   const cols = ['#e8f6f3', '#fdeef4', '#eef4fd', '#fff6e0'];
   items.forEach(([id, label], i) => {
-    const x = 118 + (i % 5) * 211, y = 275 + Math.floor(i / 5) * 150;
-    s.panel(x, y, 200, 140, { color: cols[i % 4] });
-    s.add(id, { x, y: y - 10, scale: 0.38, enter: 0.05 + i * 0.02, idle: 'bob', shadow: false });
-    s.label(label, { x, y: y + 56, size: 18 });
+    const x = 98 + (i % 6) * 177, y = 275 + Math.floor(i / 6) * 150;
+    s.panel(x, y, 168, 140, { color: cols[i % 4] });
+    s.add(id, { x, y: y - 10, scale: 0.34, enter: 0.05 + i * 0.02, idle: 'bob', shadow: false });
+    s.label(label, { x, y: y + 56, size: 16 });
   });
   s.caption('Le labo style biorgfine', { size: 52 });
 });
