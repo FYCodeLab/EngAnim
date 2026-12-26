@@ -64,7 +64,7 @@ const scenes = [
    s.background('#ffffff',{floor:false}); s.title("L'électronique, c'est très simple");
    const step=s.steps(STEPS);
    s.add('esp32',{x:290,y:640,scale:1.35,enter:0.2,mood:'talk'});
-   if(t<3) s.bubble("Salut ! Moi,\nc'est l'ESP32 !",700,430,{show:0.8,size:56,tail:[455,565]});
+   if(t<3) s.bubble("Salut ! Moi,\nc'est l'ESP32 !",700,410,{show:0.8,size:56,tail:[440,645]});
    s.add('hcsr04',{x:790,y:640,scale:1.15,enter:3.1,ping:wave(t,1.4)});
    s.panel(260,1080,150,150,{color:'#263238',radius:18,show:6.1});
    s.disc(260,1080,52-10*Math.max(0,Math.sin(t*2.2))**8,{color:'#e53935',show:6.1});
