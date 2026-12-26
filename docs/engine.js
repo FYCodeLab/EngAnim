@@ -495,7 +495,7 @@
         pointer(x, y, p = {}) {
           if (p.show !== undefined && t < p.show) return;
           const scale = (p.scale || 1.4);
-          parts.push(group(COMPONENTS.glove.draw(p, t), `translate(${x} ${y + 4 * Math.sin(t * 5)}) scale(${scale})`));
+          parts.push(group(COMPONENTS.glove.draw(p, t), `translate(${x} ${y + 4 * Math.sin(t * 5)}) rotate(${p.rotate || 0}) scale(${scale})`));
         },
 
         // sparkles(x, y, start) — deterministic burst, 0.9 s

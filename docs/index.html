@@ -63,14 +63,17 @@ const scenes = [
    const STEPS=[{until:3,caption:"Voici l'ESP32, le cerveau"},{until:6,caption:"Un capteur qui mesure les distances"},{until:9,caption:"On appuie… et ça s'allume !"},{until:11.5,caption:"Et une matrice LED pour afficher"},{until:14,caption:"À vous de jouer !"}];
    s.background('#ffffff',{floor:false}); s.title("L'électronique, c'est très simple");
    const step=s.steps(STEPS);
-   s.add('esp32',{x:330,y:760,scale:1.5,enter:0.2,mood:'talk'});
-   if(t<3) s.bubble("Salut ! Moi,\nc'est l'ESP32 !",700,560,{show:0.8,size:56,tail:[470,640]});
-   s.add('hcsr04',{x:760,y:1010,scale:1.15,enter:3.1,ping:wave(t,1.4)});
-   s.panel(300,1250,150,150,{color:'#263238',radius:18,show:6.1});
-   s.disc(300,1250,52-10*Math.max(0,Math.sin(t*2.2))**8,{color:'#e53935',show:6.1});
-   s.add('ed_led',{x:720,y:1230,scale:0.62,enter:6.4,shadow:false});
-   if(t>7.1)s.glow(720,1155,85*Math.max(0,Math.sin(t*2.2))**8);
-   s.add('matrix16',{x:540,y:1420,scale:0.95,enter:9.1,pattern:'heart',progress:s.at(9.3,1.6)});
+   s.add('esp32',{x:290,y:640,scale:1.35,enter:0.2,mood:'talk'});
+   if(t<3) s.bubble("Salut ! Moi,\nc'est l'ESP32 !",700,430,{show:0.8,size:56,tail:[450,540]});
+   s.add('hcsr04',{x:790,y:640,scale:1.15,enter:3.1,ping:wave(t,1.4)});
+   s.panel(260,1080,150,150,{color:'#263238',radius:18,show:6.1});
+   s.disc(260,1080,52-10*Math.max(0,Math.sin(t*2.2))**8,{color:'#e53935',show:6.1});
+   s.add('ed_led',{x:810,y:1060,scale:0.62,enter:6.4,shadow:false});
+   if(t>7.1)s.glow(810,985,85*Math.max(0,Math.sin(t*2.2))**8);
+   s.add('matrix16',{x:470,y:1460,scale:0.88,enter:9.1,pattern:'heart',progress:s.at(9.3,1.6)});
+   const GLOVE=[[650,665,0,false],[520,640,0,true],[810,880,-55,false],[470,900,-35,false],[845,1460,0,false]];
+   const [gx,gy,grot,gflip]=GLOVE[Math.min(step.i,4)];
+   s.pointer(gx,gy,{show:0.9,scale:1.0,rotate:grot,flip:gflip});
    s.caption(step.caption,{size:58});
  }),
  Edu.defineScene({width:1080,height:1920,duration:6,bg:'paper',style:'ligne-claire'},(s,t)=>{

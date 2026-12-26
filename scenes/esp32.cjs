@@ -67,7 +67,18 @@ module.exports = defineScene(
     s.sfx('BIP !', 800, 290, { show: 2.7, until: 3.6, rotate: -7 });
     s.sfx('CLIC !', 255, 925, { show: 8.5, until: 9.4, rotate: 6, color: '#ffab91', size: 72 });
     s.sfx('SUPER !', 745, 1380, { show: 12.2, rotate: -6, size: 70 });
-    if (t < 2) s.pointer(368, 505, { show: 0.9, scale: 1.5 });
+    // Glove shows each component in turn, beside it, never overlapping it.
+    const GLOVE = [
+      [655, 575, 0, false],    // ESP32, from the right
+      [515, 500, 0, true],     // HC-SR04, from the left (flipped)
+      [905, 855, -55, false],  // LED, from above-right
+      [455, 905, -35, false],  // button, from above-right
+      [455, 905, -35, false],  // button pressed
+      [885, 1500, 0, false],   // matrix, from the right
+      [885, 1500, 0, false],
+    ];
+    const [gx, gy, grot, gflip] = GLOVE[step.i];
+    s.pointer(gx, gy, { show: 0.9, scale: 1.05, rotate: grot, flip: gflip });
     s.caption(step.caption, { size: 58 });
   },
 );
